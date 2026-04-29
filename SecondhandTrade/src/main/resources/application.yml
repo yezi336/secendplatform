@@ -1,0 +1,96 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /
+  tomcat:
+    uri-encoding: UTF-8
+
+spring:
+  application:
+    name: SecondhandTrade
+  
+  # 数据源配置
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/cqut_secondhand?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+    username: root
+    password: 248650Msql
+    hikari:
+      maximum-pool-size: 20
+      minimum-idle: 5
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+      connection-test-query: SELECT 1
+
+  # SpringDoc OpenAPI配置
+  springdoc:
+    api-docs:
+      path: /v3/api-docs
+    swagger-ui:
+      path: /swagger-ui.html
+      operations-sorter: method
+      tags-sorter: alpha
+      try-it-out-enabled: true
+    packages-to-scan: com.cqut.secondhand.controller
+    default-consumes-media-type: application/json
+    default-produces-media-type: application/json
+
+  # 文件上传配置
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 100MB
+
+  # Jackson配置
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: GMT+8
+    serialization:
+      write-dates-as-timestamps: false
+    default-property-inclusion: non_null
+
+  # 热部署配置
+  devtools:
+    restart:
+      enabled: true
+      additional-paths: src/main/java
+      exclude: static/**,public/**
+
+# MyBatis Plus配置
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl  # 开发时开启SQL日志
+  global-config:
+    db-config:
+      id-type: auto
+      logic-delete-field: deleted  # 逻辑删除字段名
+      logic-delete-value: 1        # 逻辑已删除值
+      logic-not-delete-value: 0    # 逻辑未删除值
+  mapper-locations: classpath*:mapper/**/*.xml
+
+# 本机文件上传目录（相对路径基于进程工作目录，建议与运行目录一致）
+app:
+  upload:
+    base-dir: uploads
+
+# JWT配置
+jwt:
+  secret: cqut-secondhand-trade-secret-key-2024  # 生产环境请修改为复杂密钥
+  expiration: 604800  # token有效时间(秒)，7天=604800秒
+  header: Authorization
+  token-prefix: "Bearer "
+
+# 日志配置
+logging:
+  level:
+    com.cqut.secondhand: DEBUG
+    org.springframework.security: INFO
+    org.springframework.web: INFO
+  file:
+    name: logs/secondhand-trade.log
+  logback:
+    rollingpolicy:
+      max-file-size: 10MB
+      max-history: 30

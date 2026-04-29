@@ -1,0 +1,156 @@
+2026-01-15 14:53:31.094 [background-preinit] INFO  o.h.validator.internal.util.Version - HV000001: Hibernate Validator 6.2.5.Final
+2026-01-15 14:53:31.113 [restartedMain] INFO  c.c.s.SecondhandTradeApplication - Starting SecondhandTradeApplication using Java 21.0.1 on LAPTOP-BTO1MCAK with PID 15288 (D:\SecondhandPlatform\SecondhandTrade\target\classes started by disk in D:\SecondhandPlatform\SecondhandTrade)
+2026-01-15 14:53:31.114 [restartedMain] DEBUG c.c.s.SecondhandTradeApplication - Running with Spring Boot v2.7.18, Spring v5.3.31
+2026-01-15 14:53:31.115 [restartedMain] INFO  c.c.s.SecondhandTradeApplication - No active profile set, falling back to 1 default profile: "default"
+2026-01-15 14:53:31.204 [restartedMain] INFO  o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2026-01-15 14:53:31.204 [restartedMain] INFO  o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2026-01-15 14:53:33.303 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port(s): 8080 (http)
+2026-01-15 14:53:33.318 [restartedMain] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2026-01-15 14:53:33.321 [restartedMain] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-01-15 14:53:33.321 [restartedMain] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/9.0.83]
+2026-01-15 14:53:33.451 [restartedMain] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-01-15 14:53:33.451 [restartedMain] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 2246 ms
+2026-01-15 14:53:34.193 [restartedMain] WARN  o.s.b.a.s.s.UserDetailsServiceAutoConfiguration - 
+
+Using generated security password: 6a1f45f8-8c61-4406-a285-6f8f664280e9
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2026-01-15 14:53:34.300 [restartedMain] WARN  o.s.b.w.s.c.AnnotationConfigServletWebServerApplicationContext - Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'org.springframework.security.config.annotation.web.configuration.WebSecurityConfiguration': Unsatisfied dependency expressed through method 'setFilterChains' parameter 0; nested exception is org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'filterChain' defined in class path resource [com/cqut/secondhand/config/SecurityConfig.class]: Bean instantiation via factory method failed; nested exception is org.springframework.beans.BeanInstantiationException: Failed to instantiate [org.springframework.security.web.SecurityFilterChain]: Factory method 'filterChain' threw exception; nested exception is java.lang.IllegalArgumentException: The Filter class com.cqut.secondhand.config.JwtAuthenticationFilter does not have a registered order and cannot be added without a specified order. Consider using addFilterBefore or addFilterAfter instead.
+2026-01-15 14:53:34.305 [restartedMain] INFO  o.a.catalina.core.StandardService - Stopping service [Tomcat]
+2026-01-15 14:53:34.322 [restartedMain] INFO  o.s.b.a.l.ConditionEvaluationReportLoggingListener - 
+
+Error starting ApplicationContext. To display the conditions report re-run your application with 'debug' enabled.
+2026-01-15 14:53:34.354 [restartedMain] ERROR o.s.boot.SpringApplication - Application run failed
+org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'org.springframework.security.config.annotation.web.configuration.WebSecurityConfiguration': Unsatisfied dependency expressed through method 'setFilterChains' parameter 0; nested exception is org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'filterChain' defined in class path resource [com/cqut/secondhand/config/SecurityConfig.class]: Bean instantiation via factory method failed; nested exception is org.springframework.beans.BeanInstantiationException: Failed to instantiate [org.springframework.security.web.SecurityFilterChain]: Factory method 'filterChain' threw exception; nested exception is java.lang.IllegalArgumentException: The Filter class com.cqut.secondhand.config.JwtAuthenticationFilter does not have a registered order and cannot be added without a specified order. Consider using addFilterBefore or addFilterAfter instead.
+	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor$AutowiredMethodElement.resolveMethodArguments(AutowiredAnnotationBeanPostProcessor.java:824)
+	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor$AutowiredMethodElement.inject(AutowiredAnnotationBeanPostProcessor.java:777)
+	at org.springframework.beans.factory.annotation.InjectionMetadata.inject(InjectionMetadata.java:119)
+	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor.postProcessProperties(AutowiredAnnotationBeanPostProcessor.java:408)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.populateBean(AbstractAutowireCapableBeanFactory.java:1431)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:619)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:542)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:335)
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:234)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:333)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:208)
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.preInstantiateSingletons(DefaultListableBeanFactory.java:955)
+	at org.springframework.context.support.AbstractApplicationContext.finishBeanFactoryInitialization(AbstractApplicationContext.java:929)
+	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:591)
+	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:147)
+	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:732)
+	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:409)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:308)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1300)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1289)
+	at com.cqut.secondhand.SecondhandTradeApplication.main(SecondhandTradeApplication.java:13)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.springframework.boot.devtools.restart.RestartLauncher.run(RestartLauncher.java:50)
+Caused by: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'filterChain' defined in class path resource [com/cqut/secondhand/config/SecurityConfig.class]: Bean instantiation via factory method failed; nested exception is org.springframework.beans.BeanInstantiationException: Failed to instantiate [org.springframework.security.web.SecurityFilterChain]: Factory method 'filterChain' threw exception; nested exception is java.lang.IllegalArgumentException: The Filter class com.cqut.secondhand.config.JwtAuthenticationFilter does not have a registered order and cannot be added without a specified order. Consider using addFilterBefore or addFilterAfter instead.
+	at org.springframework.beans.factory.support.ConstructorResolver.instantiate(ConstructorResolver.java:653)
+	at org.springframework.beans.factory.support.ConstructorResolver.instantiateUsingFactoryMethod(ConstructorResolver.java:633)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.instantiateUsingFactoryMethod(AbstractAutowireCapableBeanFactory.java:1352)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBeanInstance(AbstractAutowireCapableBeanFactory.java:1195)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:582)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:542)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:335)
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:234)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:333)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:208)
+	at org.springframework.beans.factory.config.DependencyDescriptor.resolveCandidate(DependencyDescriptor.java:276)
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.addCandidateEntry(DefaultListableBeanFactory.java:1609)
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.findAutowireCandidates(DefaultListableBeanFactory.java:1573)
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.resolveMultipleBeans(DefaultListableBeanFactory.java:1462)
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.doResolveDependency(DefaultListableBeanFactory.java:1349)
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.resolveDependency(DefaultListableBeanFactory.java:1311)
+	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor$AutowiredMethodElement.resolveMethodArguments(AutowiredAnnotationBeanPostProcessor.java:816)
+	... 23 common frames omitted
+Caused by: org.springframework.beans.BeanInstantiationException: Failed to instantiate [org.springframework.security.web.SecurityFilterChain]: Factory method 'filterChain' threw exception; nested exception is java.lang.IllegalArgumentException: The Filter class com.cqut.secondhand.config.JwtAuthenticationFilter does not have a registered order and cannot be added without a specified order. Consider using addFilterBefore or addFilterAfter instead.
+	at org.springframework.beans.factory.support.SimpleInstantiationStrategy.instantiate(SimpleInstantiationStrategy.java:185)
+	at org.springframework.beans.factory.support.ConstructorResolver.instantiate(ConstructorResolver.java:648)
+	... 39 common frames omitted
+Caused by: java.lang.IllegalArgumentException: The Filter class com.cqut.secondhand.config.JwtAuthenticationFilter does not have a registered order and cannot be added without a specified order. Consider using addFilterBefore or addFilterAfter instead.
+	at org.springframework.security.config.annotation.web.builders.HttpSecurity.addFilter(HttpSecurity.java:3272)
+	at com.cqut.secondhand.config.SecurityConfig.filterChain(SecurityConfig.java:66)
+	at com.cqut.secondhand.config.SecurityConfig$$EnhancerBySpringCGLIB$$9b81714.CGLIB$filterChain$1(<generated>)
+	at com.cqut.secondhand.config.SecurityConfig$$EnhancerBySpringCGLIB$$9b81714$$FastClassBySpringCGLIB$$e7597bb6.invoke(<generated>)
+	at org.springframework.cglib.proxy.MethodProxy.invokeSuper(MethodProxy.java:244)
+	at org.springframework.context.annotation.ConfigurationClassEnhancer$BeanMethodInterceptor.intercept(ConfigurationClassEnhancer.java:331)
+	at com.cqut.secondhand.config.SecurityConfig$$EnhancerBySpringCGLIB$$9b81714.filterChain(<generated>)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.springframework.beans.factory.support.SimpleInstantiationStrategy.instantiate(SimpleInstantiationStrategy.java:154)
+	... 40 common frames omitted
+2026-01-15 15:17:29.715 [background-preinit] INFO  o.h.validator.internal.util.Version - HV000001: Hibernate Validator 6.2.5.Final
+2026-01-15 15:17:29.740 [restartedMain] INFO  c.c.s.SecondhandTradeApplication - Starting SecondhandTradeApplication using Java 21.0.1 on LAPTOP-BTO1MCAK with PID 17020 (D:\SecondhandPlatform\SecondhandTrade\target\classes started by disk in D:\SecondhandPlatform\SecondhandTrade)
+2026-01-15 15:17:29.741 [restartedMain] DEBUG c.c.s.SecondhandTradeApplication - Running with Spring Boot v2.7.18, Spring v5.3.31
+2026-01-15 15:17:29.742 [restartedMain] INFO  c.c.s.SecondhandTradeApplication - No active profile set, falling back to 1 default profile: "default"
+2026-01-15 15:17:29.835 [restartedMain] INFO  o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2026-01-15 15:17:29.836 [restartedMain] INFO  o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2026-01-15 15:17:30.559 [restartedMain] WARN  o.s.b.w.s.c.AnnotationConfigServletWebServerApplicationContext - Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.support.BeanDefinitionOverrideException: Invalid bean definition with name 'jwtAuthenticationFilter' defined in class path resource [com/cqut/secondhand/config/SecurityConfig.class]: Cannot register bean definition [Root bean: class [null]; scope=; abstract=false; lazyInit=null; autowireMode=3; dependencyCheck=0; autowireCandidate=true; primary=false; factoryBeanName=securityConfig; factoryMethodName=jwtAuthenticationFilter; initMethodName=null; destroyMethodName=(inferred); defined in class path resource [com/cqut/secondhand/config/SecurityConfig.class]] for bean 'jwtAuthenticationFilter': There is already [Generic bean: class [com.cqut.secondhand.config.JwtAuthenticationFilter]; scope=singleton; abstract=false; lazyInit=null; autowireMode=0; dependencyCheck=0; autowireCandidate=true; primary=false; factoryBeanName=null; factoryMethodName=null; initMethodName=null; destroyMethodName=null; defined in file [D:\SecondhandPlatform\SecondhandTrade\target\classes\com\cqut\secondhand\config\JwtAuthenticationFilter.class]] bound.
+2026-01-15 15:17:30.572 [restartedMain] INFO  o.s.b.a.l.ConditionEvaluationReportLoggingListener - 
+
+Error starting ApplicationContext. To display the conditions report re-run your application with 'debug' enabled.
+2026-01-15 15:17:30.607 [restartedMain] ERROR o.s.b.d.LoggingFailureAnalysisReporter - 
+
+***************************
+APPLICATION FAILED TO START
+***************************
+
+Description:
+
+The bean 'jwtAuthenticationFilter', defined in class path resource [com/cqut/secondhand/config/SecurityConfig.class], could not be registered. A bean with that name has already been defined in file [D:\SecondhandPlatform\SecondhandTrade\target\classes\com\cqut\secondhand\config\JwtAuthenticationFilter.class] and overriding is disabled.
+
+Action:
+
+Consider renaming one of the beans or enabling overriding by setting spring.main.allow-bean-definition-overriding=true
+
+2026-01-15 15:27:30.753 [background-preinit] INFO  o.h.validator.internal.util.Version - HV000001: Hibernate Validator 6.2.5.Final
+2026-01-15 15:27:30.756 [restartedMain] INFO  c.c.s.SecondhandTradeApplication - Starting SecondhandTradeApplication using Java 21.0.1 on LAPTOP-BTO1MCAK with PID 1272 (D:\SecondhandPlatform\SecondhandTrade\target\classes started by disk in D:\SecondhandPlatform\SecondhandTrade)
+2026-01-15 15:27:30.756 [restartedMain] DEBUG c.c.s.SecondhandTradeApplication - Running with Spring Boot v2.7.18, Spring v5.3.31
+2026-01-15 15:27:30.757 [restartedMain] INFO  c.c.s.SecondhandTradeApplication - No active profile set, falling back to 1 default profile: "default"
+2026-01-15 15:27:30.834 [restartedMain] INFO  o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2026-01-15 15:27:30.834 [restartedMain] INFO  o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2026-01-15 15:27:32.709 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port(s): 8080 (http)
+2026-01-15 15:27:32.720 [restartedMain] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2026-01-15 15:27:32.721 [restartedMain] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-01-15 15:27:32.722 [restartedMain] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/9.0.83]
+2026-01-15 15:27:32.833 [restartedMain] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-01-15 15:27:32.833 [restartedMain] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1998 ms
+2026-01-15 15:27:32.948 [restartedMain] DEBUG c.c.s.config.JwtAuthenticationFilter - Filter 'jwtAuthenticationFilter' configured for use
+2026-01-15 15:27:33.476 [restartedMain] WARN  o.s.b.a.s.s.UserDetailsServiceAutoConfiguration - 
+
+Using generated security password: c9e4406c-a48c-414f-80c5-a1ff485f7f7f
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2026-01-15 15:27:33.629 [restartedMain] INFO  o.s.s.web.DefaultSecurityFilterChain - Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@984aaef, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@201bf84f, org.springframework.security.web.context.SecurityContextPersistenceFilter@594543ae, org.springframework.security.web.header.HeaderWriterFilter@718cd9df, org.springframework.web.filter.CorsFilter@1b23ebb7, org.springframework.security.web.authentication.logout.LogoutFilter@2be0020b, com.cqut.secondhand.config.JwtAuthenticationFilter@77f784be, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@657f9db, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@176f9ee9, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@5d76ddcf, org.springframework.security.web.session.SessionManagementFilter@11b1d411, org.springframework.security.web.access.ExceptionTranslationFilter@7da5b40a, org.springframework.security.web.access.intercept.FilterSecurityInterceptor@5fc1a5b6]
+2026-01-15 15:27:34.470 [restartedMain] INFO  o.s.b.d.a.OptionalLiveReloadServer - LiveReload server is running on port 35729
+2026-01-15 15:27:34.498 [restartedMain] INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
+2026-01-15 15:27:34.525 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port(s): 8080 (http) with context path ''
+2026-01-15 15:27:34.540 [restartedMain] INFO  c.c.s.SecondhandTradeApplication - Started SecondhandTradeApplication in 4.608 seconds (JVM running for 5.721)
+2026-01-15 16:08:46.935 [background-preinit] INFO  o.h.validator.internal.util.Version - HV000001: Hibernate Validator 6.2.5.Final
+2026-01-15 16:08:46.945 [restartedMain] INFO  c.c.s.SecondhandTradeApplication - Starting SecondhandTradeApplication using Java 21.0.1 on LAPTOP-BTO1MCAK with PID 21736 (D:\SecondhandPlatform\SecondhandTrade\target\classes started by disk in D:\SecondhandPlatform\SecondhandTrade)
+2026-01-15 16:08:46.946 [restartedMain] DEBUG c.c.s.SecondhandTradeApplication - Running with Spring Boot v2.7.18, Spring v5.3.31
+2026-01-15 16:08:46.947 [restartedMain] INFO  c.c.s.SecondhandTradeApplication - No active profile set, falling back to 1 default profile: "default"
+2026-01-15 16:08:47.037 [restartedMain] INFO  o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2026-01-15 16:08:47.038 [restartedMain] INFO  o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2026-01-15 16:08:49.136 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port(s): 8080 (http)
+2026-01-15 16:08:49.149 [restartedMain] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2026-01-15 16:08:49.151 [restartedMain] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-01-15 16:08:49.152 [restartedMain] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/9.0.83]
+2026-01-15 16:08:49.271 [restartedMain] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-01-15 16:08:49.272 [restartedMain] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 2233 ms
+2026-01-15 16:08:49.388 [restartedMain] DEBUG c.c.s.config.JwtAuthenticationFilter - Filter 'jwtAuthenticationFilter' configured for use
+2026-01-15 16:08:49.974 [restartedMain] WARN  o.s.b.a.s.s.UserDetailsServiceAutoConfiguration - 
+
+Using generated security password: 8a99aacc-3a80-4941-9d01-f2985b5ccc98
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2026-01-15 16:08:50.152 [restartedMain] INFO  o.s.s.web.DefaultSecurityFilterChain - Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@15059005, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@112027d9, org.springframework.security.web.context.SecurityContextPersistenceFilter@64a36a13, org.springframework.security.web.header.HeaderWriterFilter@cae1b1d, org.springframework.web.filter.CorsFilter@4c525de, org.springframework.security.web.authentication.logout.LogoutFilter@22e0c256, com.cqut.secondhand.config.JwtAuthenticationFilter@439dce16, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@82e350a, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@607e0ad2, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@6d79ad8a, org.springframework.security.web.session.SessionManagementFilter@3a93c304, org.springframework.security.web.access.ExceptionTranslationFilter@58472941, org.springframework.security.web.access.intercept.FilterSecurityInterceptor@75e4cfc5]
+2026-01-15 16:08:51.052 [restartedMain] INFO  o.s.b.d.a.OptionalLiveReloadServer - LiveReload server is running on port 35729
+2026-01-15 16:08:51.081 [restartedMain] INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
+2026-01-15 16:08:51.107 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port(s): 8080 (http) with context path ''
+2026-01-15 16:08:51.123 [restartedMain] INFO  c.c.s.SecondhandTradeApplication - Started SecondhandTradeApplication in 5.068 seconds (JVM running for 6.534)

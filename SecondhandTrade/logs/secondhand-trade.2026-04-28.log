@@ -1,0 +1,417 @@
+2026-04-28 20:31:26.116 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=2d58m45s235ms266µs600ns).
+2026-04-28 23:44:33.727 [File Watcher] INFO  o.s.b.d.a.LocalDevToolsAutoConfiguration$RestartingClassPathChangeChangedEventListener - Restarting due to 1 class path change (0 additions, 0 deletions, 1 modification)
+2026-04-28 23:44:33.767 [Thread-5] INFO  o.a.coyote.http11.Http11NioProtocol - Pausing ProtocolHandler ["http-nio-8080"]
+2026-04-28 23:44:33.767 [Thread-5] INFO  o.a.catalina.core.StandardService - Stopping service [Tomcat]
+2026-04-28 23:44:33.776 [Thread-5] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Destroying Spring FrameworkServlet 'dispatcherServlet'
+2026-04-28 23:44:33.793 [Thread-5] INFO  o.a.coyote.http11.Http11NioProtocol - Stopping ProtocolHandler ["http-nio-8080"]
+2026-04-28 23:44:33.799 [Thread-5] INFO  o.a.coyote.http11.Http11NioProtocol - Destroying ProtocolHandler ["http-nio-8080"]
+2026-04-28 23:44:33.811 [Thread-5] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-04-28 23:44:33.819 [Thread-5] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-04-28 23:44:34.093 [restartedMain] INFO  c.c.s.SecondhandTradeApplication - Starting SecondhandTradeApplication using Java 21.0.1 on LAPTOP-BTO1MCAK with PID 8772 (D:\SecondhandPlatform\SecondhandTrade\target\classes started by disk in D:\SecondhandPlatform\SecondhandTrade)
+2026-04-28 23:44:34.093 [restartedMain] DEBUG c.c.s.SecondhandTradeApplication - Running with Spring Boot v2.7.18, Spring v5.3.31
+2026-04-28 23:44:34.093 [restartedMain] INFO  c.c.s.SecondhandTradeApplication - No active profile set, falling back to 1 default profile: "default"
+2026-04-28 23:44:35.245 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port(s): 8080 (http)
+2026-04-28 23:44:35.246 [restartedMain] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2026-04-28 23:44:35.247 [restartedMain] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-04-28 23:44:35.247 [restartedMain] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/9.0.83]
+2026-04-28 23:44:35.300 [restartedMain] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-04-28 23:44:35.300 [restartedMain] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1197 ms
+2026-04-28 23:44:35.368 [restartedMain] DEBUG c.c.s.config.JwtAuthenticationFilter - Filter 'jwtAuthenticationFilter' configured for use
+2026-04-28 23:44:35.540 [restartedMain] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-2 - Starting...
+2026-04-28 23:44:35.545 [restartedMain] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-2 - Start completed.
+2026-04-28 23:44:35.974 [restartedMain] WARN  o.s.b.a.s.s.UserDetailsServiceAutoConfiguration - 
+
+Using generated security password: a16b11d2-d03c-45ba-a43e-9a3fe547dbf9
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2026-04-28 23:44:36.034 [restartedMain] INFO  o.s.s.web.DefaultSecurityFilterChain - Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@3ca78b95, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@79fe26a9, org.springframework.security.web.context.SecurityContextPersistenceFilter@3e009e9e, org.springframework.security.web.header.HeaderWriterFilter@2c011ebe, org.springframework.web.filter.CorsFilter@1835a89f, org.springframework.security.web.authentication.logout.LogoutFilter@3a17c182, com.cqut.secondhand.config.JwtAuthenticationFilter@63f89007, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@6cba58c1, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@486a4f06, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@15f5d67, org.springframework.security.web.session.SessionManagementFilter@16cbd614, org.springframework.security.web.access.ExceptionTranslationFilter@7e2599b6, org.springframework.security.web.access.intercept.FilterSecurityInterceptor@7cf3ab32]
+2026-04-28 23:44:36.523 [restartedMain] INFO  o.s.b.d.a.OptionalLiveReloadServer - LiveReload server is running on port 35729
+2026-04-28 23:44:36.539 [restartedMain] INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
+2026-04-28 23:44:36.560 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port(s): 8080 (http) with context path ''
+2026-04-28 23:44:36.560 [restartedMain] INFO  c.c.s.SecondhandTradeApplication - Started SecondhandTradeApplication in 2.665 seconds (JVM running for 1214796.739)
+2026-04-28 23:44:36.575 [restartedMain] INFO  o.s.b.d.a.ConditionEvaluationDeltaLoggingListener - Condition evaluation unchanged
+2026-04-28 23:44:39.176 [File Watcher] INFO  o.s.b.d.a.LocalDevToolsAutoConfiguration$RestartingClassPathChangeChangedEventListener - Restarting due to 1 class path change (1 addition, 0 deletions, 0 modifications)
+2026-04-28 23:44:39.176 [Thread-7] INFO  o.a.coyote.http11.Http11NioProtocol - Pausing ProtocolHandler ["http-nio-8080"]
+2026-04-28 23:44:39.176 [Thread-7] INFO  o.a.catalina.core.StandardService - Stopping service [Tomcat]
+2026-04-28 23:44:39.176 [Thread-7] INFO  o.a.coyote.http11.Http11NioProtocol - Stopping ProtocolHandler ["http-nio-8080"]
+2026-04-28 23:44:39.189 [Thread-7] INFO  o.a.coyote.http11.Http11NioProtocol - Destroying ProtocolHandler ["http-nio-8080"]
+2026-04-28 23:44:39.192 [Thread-7] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-2 - Shutdown initiated...
+2026-04-28 23:44:39.194 [Thread-7] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-2 - Shutdown completed.
+2026-04-28 23:44:39.328 [restartedMain] INFO  c.c.s.SecondhandTradeApplication - Starting SecondhandTradeApplication using Java 21.0.1 on LAPTOP-BTO1MCAK with PID 8772 (D:\SecondhandPlatform\SecondhandTrade\target\classes started by disk in D:\SecondhandPlatform\SecondhandTrade)
+2026-04-28 23:44:39.328 [restartedMain] DEBUG c.c.s.SecondhandTradeApplication - Running with Spring Boot v2.7.18, Spring v5.3.31
+2026-04-28 23:44:39.328 [restartedMain] INFO  c.c.s.SecondhandTradeApplication - No active profile set, falling back to 1 default profile: "default"
+2026-04-28 23:44:39.943 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port(s): 8080 (http)
+2026-04-28 23:44:39.947 [restartedMain] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2026-04-28 23:44:39.948 [restartedMain] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-04-28 23:44:39.949 [restartedMain] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/9.0.83]
+2026-04-28 23:44:39.993 [restartedMain] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-04-28 23:44:39.993 [restartedMain] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 662 ms
+2026-04-28 23:44:40.042 [restartedMain] DEBUG c.c.s.config.JwtAuthenticationFilter - Filter 'jwtAuthenticationFilter' configured for use
+2026-04-28 23:44:40.146 [restartedMain] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-3 - Starting...
+2026-04-28 23:44:40.156 [restartedMain] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-3 - Start completed.
+2026-04-28 23:44:40.469 [restartedMain] WARN  o.s.b.a.s.s.UserDetailsServiceAutoConfiguration - 
+
+Using generated security password: ea6dbabf-3c7e-4d97-a09d-6cd475cd93ce
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2026-04-28 23:44:40.497 [restartedMain] INFO  o.s.s.web.DefaultSecurityFilterChain - Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@189e2ee2, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@40606780, org.springframework.security.web.context.SecurityContextPersistenceFilter@66d7b103, org.springframework.security.web.header.HeaderWriterFilter@bdc72d1, org.springframework.web.filter.CorsFilter@d73a3d7, org.springframework.security.web.authentication.logout.LogoutFilter@4fc07851, com.cqut.secondhand.config.JwtAuthenticationFilter@3018fb1d, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@18470605, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@7065b526, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@1d529c50, org.springframework.security.web.session.SessionManagementFilter@65902abb, org.springframework.security.web.access.ExceptionTranslationFilter@4e060d19, org.springframework.security.web.access.intercept.FilterSecurityInterceptor@71cc2fb6]
+2026-04-28 23:44:40.855 [restartedMain] INFO  o.s.b.d.a.OptionalLiveReloadServer - LiveReload server is running on port 35729
+2026-04-28 23:44:40.870 [restartedMain] INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
+2026-04-28 23:44:40.876 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port(s): 8080 (http) with context path ''
+2026-04-28 23:44:40.881 [restartedMain] INFO  c.c.s.SecondhandTradeApplication - Started SecondhandTradeApplication in 1.615 seconds (JVM running for 1214801.05)
+2026-04-28 23:44:40.883 [restartedMain] INFO  o.s.b.d.a.ConditionEvaluationDeltaLoggingListener - Condition evaluation unchanged
+2026-04-28 23:44:45.607 [File Watcher] INFO  o.s.b.d.a.LocalDevToolsAutoConfiguration$RestartingClassPathChangeChangedEventListener - Restarting due to 1 class path change (1 addition, 0 deletions, 0 modifications)
+2026-04-28 23:44:45.612 [Thread-11] INFO  o.a.coyote.http11.Http11NioProtocol - Pausing ProtocolHandler ["http-nio-8080"]
+2026-04-28 23:44:45.612 [Thread-11] INFO  o.a.catalina.core.StandardService - Stopping service [Tomcat]
+2026-04-28 23:44:45.615 [Thread-11] INFO  o.a.coyote.http11.Http11NioProtocol - Stopping ProtocolHandler ["http-nio-8080"]
+2026-04-28 23:44:45.616 [Thread-11] INFO  o.a.coyote.http11.Http11NioProtocol - Destroying ProtocolHandler ["http-nio-8080"]
+2026-04-28 23:44:45.618 [Thread-11] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-3 - Shutdown initiated...
+2026-04-28 23:44:45.620 [Thread-11] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-3 - Shutdown completed.
+2026-04-28 23:44:45.757 [restartedMain] INFO  c.c.s.SecondhandTradeApplication - Starting SecondhandTradeApplication using Java 21.0.1 on LAPTOP-BTO1MCAK with PID 8772 (D:\SecondhandPlatform\SecondhandTrade\target\classes started by disk in D:\SecondhandPlatform\SecondhandTrade)
+2026-04-28 23:44:45.757 [restartedMain] DEBUG c.c.s.SecondhandTradeApplication - Running with Spring Boot v2.7.18, Spring v5.3.31
+2026-04-28 23:44:45.758 [restartedMain] INFO  c.c.s.SecondhandTradeApplication - No active profile set, falling back to 1 default profile: "default"
+2026-04-28 23:44:46.224 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port(s): 8080 (http)
+2026-04-28 23:44:46.224 [restartedMain] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2026-04-28 23:44:46.224 [restartedMain] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-04-28 23:44:46.224 [restartedMain] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/9.0.83]
+2026-04-28 23:44:46.257 [restartedMain] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-04-28 23:44:46.257 [restartedMain] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 499 ms
+2026-04-28 23:44:46.293 [restartedMain] DEBUG c.c.s.config.JwtAuthenticationFilter - Filter 'jwtAuthenticationFilter' configured for use
+2026-04-28 23:44:46.373 [restartedMain] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-4 - Starting...
+2026-04-28 23:44:46.373 [restartedMain] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-4 - Start completed.
+2026-04-28 23:44:46.607 [restartedMain] WARN  o.s.b.a.s.s.UserDetailsServiceAutoConfiguration - 
+
+Using generated security password: 6782398e-e298-43e9-bc50-0502c7d6e26a
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2026-04-28 23:44:46.641 [restartedMain] INFO  o.s.s.web.DefaultSecurityFilterChain - Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@4ac2b9a8, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@7acb5644, org.springframework.security.web.context.SecurityContextPersistenceFilter@3e73a7b1, org.springframework.security.web.header.HeaderWriterFilter@4fc84dc5, org.springframework.web.filter.CorsFilter@51c422ae, org.springframework.security.web.authentication.logout.LogoutFilter@30d5fc43, com.cqut.secondhand.config.JwtAuthenticationFilter@71bf7b20, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@2215d309, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@2fbe14eb, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@518f006, org.springframework.security.web.session.SessionManagementFilter@699ab402, org.springframework.security.web.access.ExceptionTranslationFilter@13f1f17f, org.springframework.security.web.access.intercept.FilterSecurityInterceptor@28ad040]
+2026-04-28 23:44:46.941 [restartedMain] INFO  o.s.b.d.a.OptionalLiveReloadServer - LiveReload server is running on port 35729
+2026-04-28 23:44:46.961 [restartedMain] INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
+2026-04-28 23:44:46.966 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port(s): 8080 (http) with context path ''
+2026-04-28 23:44:46.970 [restartedMain] INFO  c.c.s.SecondhandTradeApplication - Started SecondhandTradeApplication in 1.272 seconds (JVM running for 1214807.14)
+2026-04-28 23:44:46.973 [restartedMain] INFO  o.s.b.d.a.ConditionEvaluationDeltaLoggingListener - Condition evaluation unchanged
+2026-04-28 23:44:49.555 [File Watcher] INFO  o.s.b.d.a.LocalDevToolsAutoConfiguration$RestartingClassPathChangeChangedEventListener - Restarting due to 1 class path change (1 addition, 0 deletions, 0 modifications)
+2026-04-28 23:44:49.560 [Thread-15] INFO  o.a.coyote.http11.Http11NioProtocol - Pausing ProtocolHandler ["http-nio-8080"]
+2026-04-28 23:44:49.560 [Thread-15] INFO  o.a.catalina.core.StandardService - Stopping service [Tomcat]
+2026-04-28 23:44:49.562 [Thread-15] INFO  o.a.coyote.http11.Http11NioProtocol - Stopping ProtocolHandler ["http-nio-8080"]
+2026-04-28 23:44:49.564 [Thread-15] INFO  o.a.coyote.http11.Http11NioProtocol - Destroying ProtocolHandler ["http-nio-8080"]
+2026-04-28 23:44:49.567 [Thread-15] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-4 - Shutdown initiated...
+2026-04-28 23:44:49.569 [Thread-15] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-4 - Shutdown completed.
+2026-04-28 23:44:49.701 [restartedMain] INFO  c.c.s.SecondhandTradeApplication - Starting SecondhandTradeApplication using Java 21.0.1 on LAPTOP-BTO1MCAK with PID 8772 (D:\SecondhandPlatform\SecondhandTrade\target\classes started by disk in D:\SecondhandPlatform\SecondhandTrade)
+2026-04-28 23:44:49.701 [restartedMain] DEBUG c.c.s.SecondhandTradeApplication - Running with Spring Boot v2.7.18, Spring v5.3.31
+2026-04-28 23:44:49.701 [restartedMain] INFO  c.c.s.SecondhandTradeApplication - No active profile set, falling back to 1 default profile: "default"
+2026-04-28 23:44:50.161 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port(s): 8080 (http)
+2026-04-28 23:44:50.161 [restartedMain] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2026-04-28 23:44:50.161 [restartedMain] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-04-28 23:44:50.161 [restartedMain] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/9.0.83]
+2026-04-28 23:44:50.190 [restartedMain] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-04-28 23:44:50.190 [restartedMain] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 486 ms
+2026-04-28 23:44:50.210 [restartedMain] DEBUG c.c.s.config.JwtAuthenticationFilter - Filter 'jwtAuthenticationFilter' configured for use
+2026-04-28 23:44:50.294 [restartedMain] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-5 - Starting...
+2026-04-28 23:44:50.307 [restartedMain] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-5 - Start completed.
+2026-04-28 23:44:50.540 [restartedMain] WARN  o.s.b.a.s.s.UserDetailsServiceAutoConfiguration - 
+
+Using generated security password: f7fbef9d-e3c9-4d5a-a6d4-fee5885a2ace
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2026-04-28 23:44:50.560 [restartedMain] INFO  o.s.s.web.DefaultSecurityFilterChain - Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@6bdd0fd2, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@33eec1a0, org.springframework.security.web.context.SecurityContextPersistenceFilter@31b9f15a, org.springframework.security.web.header.HeaderWriterFilter@7126fed8, org.springframework.web.filter.CorsFilter@6d4b3dcc, org.springframework.security.web.authentication.logout.LogoutFilter@23a88792, com.cqut.secondhand.config.JwtAuthenticationFilter@4c17cdfb, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@3d167de0, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@7b0094a4, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@1278dfb3, org.springframework.security.web.session.SessionManagementFilter@db57ec7, org.springframework.security.web.access.ExceptionTranslationFilter@7cee09a4, org.springframework.security.web.access.intercept.FilterSecurityInterceptor@47170b75]
+2026-04-28 23:44:50.860 [restartedMain] INFO  o.s.b.d.a.OptionalLiveReloadServer - LiveReload server is running on port 35729
+2026-04-28 23:44:50.878 [restartedMain] INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
+2026-04-28 23:44:50.878 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port(s): 8080 (http) with context path ''
+2026-04-28 23:44:50.878 [restartedMain] INFO  c.c.s.SecondhandTradeApplication - Started SecondhandTradeApplication in 1.241 seconds (JVM running for 1214811.057)
+2026-04-28 23:44:50.889 [restartedMain] INFO  o.s.b.d.a.ConditionEvaluationDeltaLoggingListener - Condition evaluation unchanged
+2026-04-28 23:44:56.773 [File Watcher] INFO  o.s.b.d.a.LocalDevToolsAutoConfiguration$RestartingClassPathChangeChangedEventListener - Restarting due to 1 class path change (1 addition, 0 deletions, 0 modifications)
+2026-04-28 23:44:56.779 [Thread-19] INFO  o.a.coyote.http11.Http11NioProtocol - Pausing ProtocolHandler ["http-nio-8080"]
+2026-04-28 23:44:56.779 [Thread-19] INFO  o.a.catalina.core.StandardService - Stopping service [Tomcat]
+2026-04-28 23:44:56.785 [Thread-19] INFO  o.a.coyote.http11.Http11NioProtocol - Stopping ProtocolHandler ["http-nio-8080"]
+2026-04-28 23:44:56.786 [Thread-19] INFO  o.a.coyote.http11.Http11NioProtocol - Destroying ProtocolHandler ["http-nio-8080"]
+2026-04-28 23:44:56.788 [Thread-19] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-5 - Shutdown initiated...
+2026-04-28 23:44:56.791 [Thread-19] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-5 - Shutdown completed.
+2026-04-28 23:44:56.957 [restartedMain] INFO  c.c.s.SecondhandTradeApplication - Starting SecondhandTradeApplication using Java 21.0.1 on LAPTOP-BTO1MCAK with PID 8772 (D:\SecondhandPlatform\SecondhandTrade\target\classes started by disk in D:\SecondhandPlatform\SecondhandTrade)
+2026-04-28 23:44:56.958 [restartedMain] DEBUG c.c.s.SecondhandTradeApplication - Running with Spring Boot v2.7.18, Spring v5.3.31
+2026-04-28 23:44:56.958 [restartedMain] INFO  c.c.s.SecondhandTradeApplication - No active profile set, falling back to 1 default profile: "default"
+2026-04-28 23:44:57.563 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port(s): 8080 (http)
+2026-04-28 23:44:57.564 [restartedMain] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2026-04-28 23:44:57.564 [restartedMain] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-04-28 23:44:57.564 [restartedMain] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/9.0.83]
+2026-04-28 23:44:57.587 [restartedMain] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-04-28 23:44:57.587 [restartedMain] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 626 ms
+2026-04-28 23:44:57.619 [restartedMain] DEBUG c.c.s.config.JwtAuthenticationFilter - Filter 'jwtAuthenticationFilter' configured for use
+2026-04-28 23:44:57.733 [restartedMain] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-6 - Starting...
+2026-04-28 23:44:57.743 [restartedMain] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-6 - Start completed.
+2026-04-28 23:44:57.977 [restartedMain] WARN  o.s.b.a.s.s.UserDetailsServiceAutoConfiguration - 
+
+Using generated security password: e9b56619-2adb-4396-af2f-c4173447d17f
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2026-04-28 23:44:58.010 [restartedMain] INFO  o.s.s.web.DefaultSecurityFilterChain - Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@2cfa25be, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@1457063d, org.springframework.security.web.context.SecurityContextPersistenceFilter@1f3ef8f8, org.springframework.security.web.header.HeaderWriterFilter@78bae441, org.springframework.web.filter.CorsFilter@d8a697a, org.springframework.security.web.authentication.logout.LogoutFilter@221a0f97, com.cqut.secondhand.config.JwtAuthenticationFilter@53ddcd7f, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@660b32ef, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@2a91bbdd, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@62f09d47, org.springframework.security.web.session.SessionManagementFilter@7262531a, org.springframework.security.web.access.ExceptionTranslationFilter@f8431d9, org.springframework.security.web.access.intercept.FilterSecurityInterceptor@5b16806c]
+2026-04-28 23:44:58.360 [restartedMain] INFO  o.s.b.d.a.OptionalLiveReloadServer - LiveReload server is running on port 35729
+2026-04-28 23:44:58.378 [restartedMain] INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
+2026-04-28 23:44:58.383 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port(s): 8080 (http) with context path ''
+2026-04-28 23:44:58.389 [restartedMain] INFO  c.c.s.SecondhandTradeApplication - Started SecondhandTradeApplication in 1.493 seconds (JVM running for 1214818.559)
+2026-04-28 23:44:58.393 [restartedMain] INFO  o.s.b.d.a.ConditionEvaluationDeltaLoggingListener - Condition evaluation unchanged
+2026-04-28 23:45:21.942 [File Watcher] INFO  o.s.b.d.a.LocalDevToolsAutoConfiguration$RestartingClassPathChangeChangedEventListener - Restarting due to 1 class path change (1 addition, 0 deletions, 0 modifications)
+2026-04-28 23:45:21.946 [Thread-23] INFO  o.a.coyote.http11.Http11NioProtocol - Pausing ProtocolHandler ["http-nio-8080"]
+2026-04-28 23:45:21.946 [Thread-23] INFO  o.a.catalina.core.StandardService - Stopping service [Tomcat]
+2026-04-28 23:45:21.949 [Thread-23] INFO  o.a.coyote.http11.Http11NioProtocol - Stopping ProtocolHandler ["http-nio-8080"]
+2026-04-28 23:45:21.951 [Thread-23] INFO  o.a.coyote.http11.Http11NioProtocol - Destroying ProtocolHandler ["http-nio-8080"]
+2026-04-28 23:45:21.951 [Thread-23] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-6 - Shutdown initiated...
+2026-04-28 23:45:21.951 [Thread-23] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-6 - Shutdown completed.
+2026-04-28 23:45:22.097 [restartedMain] INFO  c.c.s.SecondhandTradeApplication - Starting SecondhandTradeApplication using Java 21.0.1 on LAPTOP-BTO1MCAK with PID 8772 (D:\SecondhandPlatform\SecondhandTrade\target\classes started by disk in D:\SecondhandPlatform\SecondhandTrade)
+2026-04-28 23:45:22.097 [restartedMain] DEBUG c.c.s.SecondhandTradeApplication - Running with Spring Boot v2.7.18, Spring v5.3.31
+2026-04-28 23:45:22.097 [restartedMain] INFO  c.c.s.SecondhandTradeApplication - No active profile set, falling back to 1 default profile: "default"
+2026-04-28 23:45:22.591 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port(s): 8080 (http)
+2026-04-28 23:45:22.592 [restartedMain] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2026-04-28 23:45:22.594 [restartedMain] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-04-28 23:45:22.594 [restartedMain] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/9.0.83]
+2026-04-28 23:45:22.626 [restartedMain] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-04-28 23:45:22.626 [restartedMain] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 526 ms
+2026-04-28 23:45:22.658 [restartedMain] DEBUG c.c.s.config.JwtAuthenticationFilter - Filter 'jwtAuthenticationFilter' configured for use
+2026-04-28 23:45:22.794 [restartedMain] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-7 - Starting...
+2026-04-28 23:45:22.800 [restartedMain] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-7 - Start completed.
+2026-04-28 23:45:23.128 [restartedMain] WARN  o.s.b.a.s.s.UserDetailsServiceAutoConfiguration - 
+
+Using generated security password: d64a8db1-92ba-473f-a112-3dfc82092097
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2026-04-28 23:45:23.158 [restartedMain] INFO  o.s.s.web.DefaultSecurityFilterChain - Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@33a78089, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@710140f6, org.springframework.security.web.context.SecurityContextPersistenceFilter@78b905c, org.springframework.security.web.header.HeaderWriterFilter@52045ecd, org.springframework.web.filter.CorsFilter@697d6bb4, org.springframework.security.web.authentication.logout.LogoutFilter@21cc4277, com.cqut.secondhand.config.JwtAuthenticationFilter@33485238, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@c81d3a9, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@7c8306c2, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@59d524e0, org.springframework.security.web.session.SessionManagementFilter@4028c67c, org.springframework.security.web.access.ExceptionTranslationFilter@3417f2c6, org.springframework.security.web.access.intercept.FilterSecurityInterceptor@7a895221]
+2026-04-28 23:45:23.494 [restartedMain] INFO  o.s.b.d.a.OptionalLiveReloadServer - LiveReload server is running on port 35729
+2026-04-28 23:45:23.512 [restartedMain] INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
+2026-04-28 23:45:23.516 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port(s): 8080 (http) with context path ''
+2026-04-28 23:45:23.522 [restartedMain] INFO  c.c.s.SecondhandTradeApplication - Started SecondhandTradeApplication in 1.479 seconds (JVM running for 1214843.692)
+2026-04-28 23:45:23.525 [restartedMain] INFO  o.s.b.d.a.ConditionEvaluationDeltaLoggingListener - Condition evaluation unchanged
+2026-04-28 23:45:31.489 [File Watcher] INFO  o.s.b.d.a.LocalDevToolsAutoConfiguration$RestartingClassPathChangeChangedEventListener - Restarting due to 1 class path change (1 addition, 0 deletions, 0 modifications)
+2026-04-28 23:45:31.496 [Thread-27] INFO  o.a.coyote.http11.Http11NioProtocol - Pausing ProtocolHandler ["http-nio-8080"]
+2026-04-28 23:45:31.496 [Thread-27] INFO  o.a.catalina.core.StandardService - Stopping service [Tomcat]
+2026-04-28 23:45:31.498 [Thread-27] INFO  o.a.coyote.http11.Http11NioProtocol - Stopping ProtocolHandler ["http-nio-8080"]
+2026-04-28 23:45:31.500 [Thread-27] INFO  o.a.coyote.http11.Http11NioProtocol - Destroying ProtocolHandler ["http-nio-8080"]
+2026-04-28 23:45:31.501 [Thread-27] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-7 - Shutdown initiated...
+2026-04-28 23:45:31.503 [Thread-27] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-7 - Shutdown completed.
+2026-04-28 23:45:31.631 [restartedMain] INFO  c.c.s.SecondhandTradeApplication - Starting SecondhandTradeApplication using Java 21.0.1 on LAPTOP-BTO1MCAK with PID 8772 (D:\SecondhandPlatform\SecondhandTrade\target\classes started by disk in D:\SecondhandPlatform\SecondhandTrade)
+2026-04-28 23:45:31.631 [restartedMain] DEBUG c.c.s.SecondhandTradeApplication - Running with Spring Boot v2.7.18, Spring v5.3.31
+2026-04-28 23:45:31.631 [restartedMain] INFO  c.c.s.SecondhandTradeApplication - No active profile set, falling back to 1 default profile: "default"
+2026-04-28 23:45:32.175 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port(s): 8080 (http)
+2026-04-28 23:45:32.177 [restartedMain] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2026-04-28 23:45:32.177 [restartedMain] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-04-28 23:45:32.177 [restartedMain] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/9.0.83]
+2026-04-28 23:45:32.205 [restartedMain] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-04-28 23:45:32.205 [restartedMain] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 571 ms
+2026-04-28 23:45:32.234 [restartedMain] DEBUG c.c.s.config.JwtAuthenticationFilter - Filter 'jwtAuthenticationFilter' configured for use
+2026-04-28 23:45:32.307 [restartedMain] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-8 - Starting...
+2026-04-28 23:45:32.313 [restartedMain] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-8 - Start completed.
+2026-04-28 23:45:32.603 [restartedMain] WARN  o.s.b.a.s.s.UserDetailsServiceAutoConfiguration - 
+
+Using generated security password: bcb1c237-46a6-43f3-ba61-95fde1131664
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2026-04-28 23:45:32.654 [restartedMain] INFO  o.s.s.web.DefaultSecurityFilterChain - Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@258541dd, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@5307474f, org.springframework.security.web.context.SecurityContextPersistenceFilter@537fa211, org.springframework.security.web.header.HeaderWriterFilter@25f570a9, org.springframework.web.filter.CorsFilter@69770954, org.springframework.security.web.authentication.logout.LogoutFilter@18317e55, com.cqut.secondhand.config.JwtAuthenticationFilter@43c8f169, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@1e261dd7, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@10d84682, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@4f7a5d67, org.springframework.security.web.session.SessionManagementFilter@22b087ce, org.springframework.security.web.access.ExceptionTranslationFilter@2e9c7118, org.springframework.security.web.access.intercept.FilterSecurityInterceptor@62f89a7f]
+2026-04-28 23:45:33.117 [restartedMain] INFO  o.s.b.d.a.OptionalLiveReloadServer - LiveReload server is running on port 35729
+2026-04-28 23:45:33.132 [restartedMain] INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
+2026-04-28 23:45:33.137 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port(s): 8080 (http) with context path ''
+2026-04-28 23:45:33.142 [restartedMain] INFO  c.c.s.SecondhandTradeApplication - Started SecondhandTradeApplication in 1.563 seconds (JVM running for 1214853.312)
+2026-04-28 23:45:33.145 [restartedMain] INFO  o.s.b.d.a.ConditionEvaluationDeltaLoggingListener - Condition evaluation unchanged
+2026-04-28 23:45:49.732 [File Watcher] INFO  o.s.b.d.a.LocalDevToolsAutoConfiguration$RestartingClassPathChangeChangedEventListener - Restarting due to 1 class path change (1 addition, 0 deletions, 0 modifications)
+2026-04-28 23:45:49.737 [Thread-31] INFO  o.a.coyote.http11.Http11NioProtocol - Pausing ProtocolHandler ["http-nio-8080"]
+2026-04-28 23:45:49.737 [Thread-31] INFO  o.a.catalina.core.StandardService - Stopping service [Tomcat]
+2026-04-28 23:45:49.740 [Thread-31] INFO  o.a.coyote.http11.Http11NioProtocol - Stopping ProtocolHandler ["http-nio-8080"]
+2026-04-28 23:45:49.742 [Thread-31] INFO  o.a.coyote.http11.Http11NioProtocol - Destroying ProtocolHandler ["http-nio-8080"]
+2026-04-28 23:45:49.744 [Thread-31] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-8 - Shutdown initiated...
+2026-04-28 23:45:49.746 [Thread-31] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-8 - Shutdown completed.
+2026-04-28 23:45:49.894 [restartedMain] INFO  c.c.s.SecondhandTradeApplication - Starting SecondhandTradeApplication using Java 21.0.1 on LAPTOP-BTO1MCAK with PID 8772 (D:\SecondhandPlatform\SecondhandTrade\target\classes started by disk in D:\SecondhandPlatform\SecondhandTrade)
+2026-04-28 23:45:49.894 [restartedMain] DEBUG c.c.s.SecondhandTradeApplication - Running with Spring Boot v2.7.18, Spring v5.3.31
+2026-04-28 23:45:49.895 [restartedMain] INFO  c.c.s.SecondhandTradeApplication - No active profile set, falling back to 1 default profile: "default"
+2026-04-28 23:45:50.418 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port(s): 8080 (http)
+2026-04-28 23:45:50.419 [restartedMain] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2026-04-28 23:45:50.419 [restartedMain] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-04-28 23:45:50.419 [restartedMain] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/9.0.83]
+2026-04-28 23:45:50.446 [restartedMain] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-04-28 23:45:50.447 [restartedMain] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 548 ms
+2026-04-28 23:45:50.477 [restartedMain] DEBUG c.c.s.config.JwtAuthenticationFilter - Filter 'jwtAuthenticationFilter' configured for use
+2026-04-28 23:45:50.568 [restartedMain] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-9 - Starting...
+2026-04-28 23:45:50.581 [restartedMain] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-9 - Start completed.
+2026-04-28 23:45:50.856 [restartedMain] WARN  o.s.b.a.s.s.UserDetailsServiceAutoConfiguration - 
+
+Using generated security password: f727ae2f-6432-4afd-a8e6-d1d9439171c2
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2026-04-28 23:45:50.895 [restartedMain] INFO  o.s.s.web.DefaultSecurityFilterChain - Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@46a9036e, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@3ae3dadd, org.springframework.security.web.context.SecurityContextPersistenceFilter@2b8ad5b, org.springframework.security.web.header.HeaderWriterFilter@430ddc7b, org.springframework.web.filter.CorsFilter@17f5149f, org.springframework.security.web.authentication.logout.LogoutFilter@2444d45b, com.cqut.secondhand.config.JwtAuthenticationFilter@3b061977, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@7d5e49a6, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@509dac72, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@11e1ab2f, org.springframework.security.web.session.SessionManagementFilter@5ccde658, org.springframework.security.web.access.ExceptionTranslationFilter@41b7c5d7, org.springframework.security.web.access.intercept.FilterSecurityInterceptor@6fad37f1]
+2026-04-28 23:45:51.193 [restartedMain] INFO  o.s.b.d.a.OptionalLiveReloadServer - LiveReload server is running on port 35729
+2026-04-28 23:45:51.207 [restartedMain] INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
+2026-04-28 23:45:51.219 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port(s): 8080 (http) with context path ''
+2026-04-28 23:45:51.226 [restartedMain] INFO  c.c.s.SecondhandTradeApplication - Started SecondhandTradeApplication in 1.392 seconds (JVM running for 1214871.395)
+2026-04-28 23:45:51.229 [restartedMain] INFO  o.s.b.d.a.ConditionEvaluationDeltaLoggingListener - Condition evaluation unchanged
+2026-04-28 23:48:52.566 [File Watcher] INFO  o.s.b.d.a.LocalDevToolsAutoConfiguration$RestartingClassPathChangeChangedEventListener - Restarting due to 54 class path changes (0 additions, 53 deletions, 1 modification)
+2026-04-28 23:48:52.619 [Thread-35] INFO  o.a.coyote.http11.Http11NioProtocol - Pausing ProtocolHandler ["http-nio-8080"]
+2026-04-28 23:48:52.620 [Thread-35] INFO  o.a.catalina.core.StandardService - Stopping service [Tomcat]
+2026-04-28 23:48:52.635 [Thread-35] INFO  o.a.coyote.http11.Http11NioProtocol - Stopping ProtocolHandler ["http-nio-8080"]
+2026-04-28 23:48:52.649 [Thread-35] INFO  o.a.coyote.http11.Http11NioProtocol - Destroying ProtocolHandler ["http-nio-8080"]
+2026-04-28 23:48:52.658 [Thread-35] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-9 - Shutdown initiated...
+2026-04-28 23:48:52.676 [Thread-35] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-9 - Shutdown completed.
+2026-04-28 23:48:52.957 [restartedMain] INFO  c.c.s.SecondhandTradeApplication - Starting SecondhandTradeApplication using Java 21.0.1 on LAPTOP-BTO1MCAK with PID 8772 (D:\SecondhandPlatform\SecondhandTrade\target\classes started by disk in D:\SecondhandPlatform\SecondhandTrade)
+2026-04-28 23:48:52.958 [restartedMain] DEBUG c.c.s.SecondhandTradeApplication - Running with Spring Boot v2.7.18, Spring v5.3.31
+2026-04-28 23:48:52.958 [restartedMain] INFO  c.c.s.SecondhandTradeApplication - No active profile set, falling back to 1 default profile: "default"
+2026-04-28 23:48:53.495 [restartedMain] WARN  o.m.s.mapper.ClassPathMapperScanner - No MyBatis mapper was found in '[com.cqut.secondhand.mapper]' package. Please check your configuration.
+2026-04-28 23:48:53.778 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port(s): 8080 (http)
+2026-04-28 23:48:53.781 [restartedMain] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2026-04-28 23:48:53.781 [restartedMain] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-04-28 23:48:53.781 [restartedMain] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/9.0.83]
+2026-04-28 23:48:53.925 [restartedMain] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-04-28 23:48:53.925 [restartedMain] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 966 ms
+2026-04-28 23:48:54.319 [restartedMain] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-10 - Starting...
+2026-04-28 23:48:54.329 [restartedMain] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-10 - Start completed.
+2026-04-28 23:48:54.419 [restartedMain] WARN  o.s.b.a.s.s.UserDetailsServiceAutoConfiguration - 
+
+Using generated security password: 69f2cc1c-339a-4621-ac82-40f6c1e32171
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2026-04-28 23:48:54.469 [restartedMain] INFO  o.s.s.web.DefaultSecurityFilterChain - Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@41e2799c, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@36d4641c, org.springframework.security.web.context.SecurityContextPersistenceFilter@273f52bc, org.springframework.security.web.header.HeaderWriterFilter@2e144680, org.springframework.security.web.csrf.CsrfFilter@1e919e61, org.springframework.security.web.authentication.logout.LogoutFilter@78f0dbb, org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter@22d8b620, org.springframework.security.web.authentication.ui.DefaultLoginPageGeneratingFilter@501b7ceb, org.springframework.security.web.authentication.ui.DefaultLogoutPageGeneratingFilter@5507c07b, org.springframework.security.web.authentication.www.BasicAuthenticationFilter@56d9d7e1, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@1437f37a, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@189b973a, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@4df973e5, org.springframework.security.web.session.SessionManagementFilter@35cfa0f2, org.springframework.security.web.access.ExceptionTranslationFilter@600a762f, org.springframework.security.web.access.intercept.FilterSecurityInterceptor@34e64ec2]
+2026-04-28 23:48:54.495 [restartedMain] INFO  o.s.b.d.a.OptionalLiveReloadServer - LiveReload server is running on port 35729
+2026-04-28 23:48:54.518 [restartedMain] INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
+2026-04-28 23:48:54.527 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port(s): 8080 (http) with context path ''
+2026-04-28 23:48:54.537 [restartedMain] INFO  c.c.s.SecondhandTradeApplication - Started SecondhandTradeApplication in 1.686 seconds (JVM running for 1215054.706)
+2026-04-28 23:48:54.549 [restartedMain] INFO  o.s.b.d.a.ConditionEvaluationDeltaLoggingListener - Condition evaluation delta:
+
+
+==========================
+CONDITION EVALUATION DELTA
+==========================
+
+
+Positive matches:
+-----------------
+
+   SpringBootWebSecurityConfiguration.SecurityFilterChainConfiguration matched:
+      - AllNestedConditions 2 matched 0 did not; NestedCondition on DefaultWebSecurityCondition.Beans @ConditionalOnMissingBean (types: org.springframework.security.config.annotation.web.configuration.WebSecurityConfigurerAdapter,org.springframework.security.web.SecurityFilterChain; SearchStrategy: all) did not find any beans; NestedCondition on DefaultWebSecurityCondition.Classes @ConditionalOnClass found required classes 'org.springframework.security.web.SecurityFilterChain', 'org.springframework.security.config.annotation.web.builders.HttpSecurity' (DefaultWebSecurityCondition)
+
+   SpringBootWebSecurityConfiguration.WebSecurityEnablerConfiguration matched:
+      - @ConditionalOnClass found required class 'org.springframework.security.config.annotation.web.configuration.EnableWebSecurity' (OnClassCondition)
+      - @ConditionalOnMissingBean (names: springSecurityFilterChain; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+
+Negative matches:
+-----------------
+
+    None
+
+
+Exclusions:
+-----------
+
+    None
+
+
+Unconditional classes:
+----------------------
+
+    None
+
+
+
+2026-04-28 23:49:03.691 [File Watcher] INFO  o.s.b.d.a.LocalDevToolsAutoConfiguration$RestartingClassPathChangeChangedEventListener - Restarting due to 60 class path changes (60 additions, 0 deletions, 0 modifications)
+2026-04-28 23:49:03.696 [Thread-39] INFO  o.a.coyote.http11.Http11NioProtocol - Pausing ProtocolHandler ["http-nio-8080"]
+2026-04-28 23:49:03.696 [Thread-39] INFO  o.a.catalina.core.StandardService - Stopping service [Tomcat]
+2026-04-28 23:49:03.699 [Thread-39] INFO  o.a.coyote.http11.Http11NioProtocol - Stopping ProtocolHandler ["http-nio-8080"]
+2026-04-28 23:49:03.701 [Thread-39] INFO  o.a.coyote.http11.Http11NioProtocol - Destroying ProtocolHandler ["http-nio-8080"]
+2026-04-28 23:49:03.703 [Thread-39] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-10 - Shutdown initiated...
+2026-04-28 23:49:03.705 [Thread-39] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-10 - Shutdown completed.
+2026-04-28 23:49:03.909 [restartedMain] INFO  c.c.s.SecondhandTradeApplication - Starting SecondhandTradeApplication using Java 21.0.1 on LAPTOP-BTO1MCAK with PID 8772 (D:\SecondhandPlatform\SecondhandTrade\target\classes started by disk in D:\SecondhandPlatform\SecondhandTrade)
+2026-04-28 23:49:03.910 [restartedMain] DEBUG c.c.s.SecondhandTradeApplication - Running with Spring Boot v2.7.18, Spring v5.3.31
+2026-04-28 23:49:03.910 [restartedMain] INFO  c.c.s.SecondhandTradeApplication - No active profile set, falling back to 1 default profile: "default"
+2026-04-28 23:49:04.624 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port(s): 8080 (http)
+2026-04-28 23:49:04.625 [restartedMain] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2026-04-28 23:49:04.625 [restartedMain] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-04-28 23:49:04.626 [restartedMain] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/9.0.83]
+2026-04-28 23:49:04.648 [restartedMain] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-04-28 23:49:04.648 [restartedMain] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 734 ms
+2026-04-28 23:49:04.694 [restartedMain] DEBUG c.c.s.config.JwtAuthenticationFilter - Filter 'jwtAuthenticationFilter' configured for use
+2026-04-28 23:49:04.775 [restartedMain] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-11 - Starting...
+2026-04-28 23:49:04.782 [restartedMain] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-11 - Start completed.
+2026-04-28 23:49:05.127 [restartedMain] WARN  o.s.b.a.s.s.UserDetailsServiceAutoConfiguration - 
+
+Using generated security password: 0e0ecd17-337d-4c65-982f-00be9a1eeb69
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2026-04-28 23:49:05.173 [restartedMain] INFO  o.s.s.web.DefaultSecurityFilterChain - Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@613a6a80, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@63c7f7d9, org.springframework.security.web.context.SecurityContextPersistenceFilter@73f94f50, org.springframework.security.web.header.HeaderWriterFilter@7fe7dfd8, org.springframework.web.filter.CorsFilter@3b5cc95c, org.springframework.security.web.authentication.logout.LogoutFilter@66e11c75, com.cqut.secondhand.config.JwtAuthenticationFilter@7534958f, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@5aa8ef6e, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@1bf0f2fc, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@65698f24, org.springframework.security.web.session.SessionManagementFilter@6f456556, org.springframework.security.web.access.ExceptionTranslationFilter@4e8cfe87, org.springframework.security.web.access.intercept.FilterSecurityInterceptor@97ae239]
+2026-04-28 23:49:05.601 [restartedMain] INFO  o.s.b.d.a.OptionalLiveReloadServer - LiveReload server is running on port 35729
+2026-04-28 23:49:05.621 [restartedMain] INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
+2026-04-28 23:49:05.625 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port(s): 8080 (http) with context path ''
+2026-04-28 23:49:05.632 [restartedMain] INFO  c.c.s.SecondhandTradeApplication - Started SecondhandTradeApplication in 1.807 seconds (JVM running for 1215065.802)
+2026-04-28 23:49:05.632 [restartedMain] INFO  o.s.b.d.a.ConditionEvaluationDeltaLoggingListener - Condition evaluation delta:
+
+
+==========================
+CONDITION EVALUATION DELTA
+==========================
+
+
+Positive matches:
+-----------------
+
+    None
+
+
+Negative matches:
+-----------------
+
+   SpringBootWebSecurityConfiguration.SecurityFilterChainConfiguration:
+      Did not match:
+         - AllNestedConditions 1 matched 1 did not; NestedCondition on DefaultWebSecurityCondition.Beans @ConditionalOnMissingBean (types: org.springframework.security.config.annotation.web.configuration.WebSecurityConfigurerAdapter,org.springframework.security.web.SecurityFilterChain; SearchStrategy: all) found beans of type 'org.springframework.security.web.SecurityFilterChain' filterChain; NestedCondition on DefaultWebSecurityCondition.Classes @ConditionalOnClass found required classes 'org.springframework.security.web.SecurityFilterChain', 'org.springframework.security.config.annotation.web.builders.HttpSecurity' (DefaultWebSecurityCondition)
+
+   SpringBootWebSecurityConfiguration.WebSecurityEnablerConfiguration:
+      Did not match:
+         - @ConditionalOnMissingBean (names: springSecurityFilterChain; SearchStrategy: all) found beans named springSecurityFilterChain (OnBeanCondition)
+      Matched:
+         - @ConditionalOnClass found required class 'org.springframework.security.config.annotation.web.configuration.EnableWebSecurity' (OnClassCondition)
+
+
+Exclusions:
+-----------
+
+    None
+
+
+Unconditional classes:
+----------------------
+
+    None
+
+
+
+2026-04-28 23:57:47.375 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-11 - Shutdown initiated...
+2026-04-28 23:57:47.378 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-11 - Shutdown completed.
+2026-04-28 23:58:43.442 [restartedMain] INFO  c.c.s.SecondhandTradeApplication - Starting SecondhandTradeApplication using Java 21.0.1 on LAPTOP-BTO1MCAK with PID 19064 (D:\SecondhandPlatform\SecondhandTrade\target\classes started by disk in D:\SecondhandPlatform\SecondhandTrade)
+2026-04-28 23:58:43.443 [restartedMain] DEBUG c.c.s.SecondhandTradeApplication - Running with Spring Boot v2.7.18, Spring v5.3.31
+2026-04-28 23:58:43.443 [restartedMain] INFO  c.c.s.SecondhandTradeApplication - No active profile set, falling back to 1 default profile: "default"
+2026-04-28 23:58:43.444 [background-preinit] INFO  o.h.validator.internal.util.Version - HV000001: Hibernate Validator 6.2.5.Final
+2026-04-28 23:58:43.526 [restartedMain] INFO  o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2026-04-28 23:58:43.527 [restartedMain] INFO  o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2026-04-28 23:58:45.654 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port(s): 8080 (http)
+2026-04-28 23:58:45.670 [restartedMain] INFO  o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2026-04-28 23:58:45.673 [restartedMain] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-04-28 23:58:45.674 [restartedMain] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/9.0.83]
+2026-04-28 23:58:45.806 [restartedMain] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-04-28 23:58:45.806 [restartedMain] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 2277 ms
+2026-04-28 23:58:45.941 [restartedMain] DEBUG c.c.s.config.JwtAuthenticationFilter - Filter 'jwtAuthenticationFilter' configured for use
+2026-04-28 23:58:46.207 [restartedMain] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-04-28 23:58:46.495 [restartedMain] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-04-28 23:58:47.113 [restartedMain] WARN  o.s.b.a.s.s.UserDetailsServiceAutoConfiguration - 
+
+Using generated security password: 71504785-2a4d-4cdb-ab1d-35d609d78397
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2026-04-28 23:58:47.315 [restartedMain] INFO  o.s.s.web.DefaultSecurityFilterChain - Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@53669154, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@560240a0, org.springframework.security.web.context.SecurityContextPersistenceFilter@5c10edc0, org.springframework.security.web.header.HeaderWriterFilter@aa2d882, org.springframework.web.filter.CorsFilter@1cf16d42, org.springframework.security.web.authentication.logout.LogoutFilter@1c563b7, com.cqut.secondhand.config.JwtAuthenticationFilter@3787d155, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@1e2ce6d9, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@e1f6faf, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@6ff37ecc, org.springframework.security.web.session.SessionManagementFilter@18f6d396, org.springframework.security.web.access.ExceptionTranslationFilter@4175c28e, org.springframework.security.web.access.intercept.FilterSecurityInterceptor@39d0215b]
+2026-04-28 23:58:48.282 [restartedMain] INFO  o.s.b.d.a.OptionalLiveReloadServer - LiveReload server is running on port 35729
+2026-04-28 23:58:48.311 [restartedMain] INFO  o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
+2026-04-28 23:58:48.341 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port(s): 8080 (http) with context path ''
+2026-04-28 23:58:48.357 [restartedMain] INFO  c.c.s.SecondhandTradeApplication - Started SecondhandTradeApplication in 5.692 seconds (JVM running for 6.903)
