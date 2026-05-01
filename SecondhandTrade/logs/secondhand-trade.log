@@ -1797,3 +1797,7 @@ Unconditional classes:
 2026-05-01 00:51:11.477 [http-nio-8080-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
 2026-05-01 00:51:11.478 [http-nio-8080-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Completed initialization in 1 ms
 2026-05-01 00:52:26.535 [http-nio-8080-exec-6] INFO  c.c.s.service.impl.UserServiceImpl - 用户登录成功，用户名：test2，用户ID：2
+2026-05-01 00:57:48.742 [http-nio-8080-exec-1] INFO  c.c.s.service.impl.UserServiceImpl - 用户登录成功，用户名：yezi，用户ID：1
+2026-05-01 01:04:20.013 [http-nio-8080-exec-6] INFO  c.c.s.service.impl.UserServiceImpl - 用户登录成功，用户名：admin，用户ID：5
+2026-05-01 03:34:46.509 [HikariPool-10 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-10 - Thread starvation or clock leap detected (housekeeper delta=45s313ms688µs600ns).
+2026-05-01 09:03:58.479 [HikariPool-10 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-10 - Thread starvation or clock leap detected (housekeeper delta=2h29m8s57ms943µs100ns).
