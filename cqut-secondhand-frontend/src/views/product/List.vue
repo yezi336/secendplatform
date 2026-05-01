@@ -75,6 +75,7 @@ const total = ref(0)
 const hasMore = ref(true)
 const sentinelRef = ref(null)
 const collectedIds = ref(new Set())
+const ready = ref(false)
 
 const query = reactive({
   pageNum: 1,
@@ -97,6 +98,10 @@ watch(() => route.query.categoryId, (id) => {
 watch(() => route.query.type, (t) => {
   if (t != null) query.type = Number(t)
 }, { immediate: true })
+watch(() => route.query.keyword, (kw) => {
+  query.keyword = typeof kw === 'string' ? kw : ''
+  if (ready.value) resetAndLoad()
+}, { immediate: true })
 
 onMounted(async () => {
   try {
@@ -106,7 +111,9 @@ onMounted(async () => {
   }
   if (route.query.categoryId != null) query.categoryId = Number(route.query.categoryId)
   if (route.query.type != null) query.type = Number(route.query.type)
+  if (typeof route.query.keyword === 'string') query.keyword = route.query.keyword
   if (userStore.isLogin) fetchCollectedIds()
+  ready.value = true
   loadMore(true)
 })
 

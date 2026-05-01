@@ -54,6 +54,9 @@
             </el-tag>
             <span>浏览 {{ product.viewCount || 0 }}</span>
           </div>
+          <div v-if="product.itemLocation" class="location-line">
+            交易位置：{{ product.itemLocation }}
+          </div>
           <p class="desc">{{ product.description || '暂无描述' }}</p>
           <div class="actions">
             <template v-if="product.status === 1 && !isOwner">
@@ -72,10 +75,15 @@
       </el-row>
       <el-divider />
       <div class="message-section" ref="messageSectionRef">
-        <h3>留言</h3>
+        <div class="msg-head">
+          <h3>留言互动</h3>
+          <span>公开交流，帮助双方快速达成交易</span>
+        </div>
         <div class="root-reply-box">
           <el-input v-model="messageContent" type="textarea" :rows="2" placeholder="写下你的留言..." />
-          <el-button type="primary" style="margin-top: 8px" @click="submitMessage">发表留言</el-button>
+          <div class="root-actions">
+            <el-button type="primary" @click="submitMessage">发表留言</el-button>
+          </div>
         </div>
 
         <div class="thread-list">
@@ -540,15 +548,35 @@ async function submitReport() {
 .cover { height: 320px; border-radius: 8px; background-size: cover; background-position: center; }
 .image-carousel { border-radius: 8px; overflow: hidden; }
 .meta { display: flex; align-items: center; gap: 16px; margin: 16px 0; flex-wrap: wrap; }
+.location-line { color: #606266; font-size: 14px; margin: -6px 0 10px; }
 .price { font-size: 24px; color: #f56c6c; font-weight: bold; }
 .text-muted { color: #999; }
 .original { color: #999; text-decoration: line-through; }
 .desc { color: #666; line-height: 1.6; margin: 16px 0; }
 .actions { margin-top: 24px; }
-.message-section { margin-top: 24px; }
-.root-reply-box { margin-bottom: 14px; }
+.message-section {
+  margin-top: 24px;
+  border: 1px solid #edf0f4;
+  border-radius: 14px;
+  padding: 14px;
+  background: #fff;
+}
+.msg-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.msg-head span { color: #909399; font-size: 12px; }
+.root-reply-box {
+  margin-bottom: 14px;
+  background: #f8fafc;
+  border-radius: 10px;
+  padding: 10px;
+}
+.root-actions { margin-top: 8px; text-align: right; }
 .thread-list { display: grid; gap: 12px; }
-.thread { border: 1px solid #eee; border-radius: 10px; padding: 12px; }
+.thread { border: 1px solid #eceff3; border-radius: 10px; padding: 12px; background: #fff; }
 
 .seller-bar {
   display: flex;

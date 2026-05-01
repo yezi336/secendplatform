@@ -1,8 +1,13 @@
 <!-- 个人中心入口：快捷入口卡片 -->
 <template>
   <div class="user-center">
-    <h2 class="page-title">个人中心</h2>
-    <p class="sub">管理账号、浏览记录与交易</p>
+    <div class="hero">
+      <div>
+        <h2 class="page-title">个人中心</h2>
+        <p class="sub">管理账号、浏览记录与交易</p>
+      </div>
+      <el-button type="primary" plain @click="$router.push('/user/profile')">编辑资料</el-button>
+    </div>
 
     <div class="grid">
       <router-link to="/user/posts" class="tile">
@@ -94,8 +99,14 @@ async function refresh() {
 <style scoped lang="scss">
 .user-center {
   padding: 0 8px;
-  max-width: 900px;
+  max-width: 1080px;
   margin: 0 auto;
+}
+.hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
 }
 .page-title {
   margin: 0 0 8px;
@@ -109,7 +120,7 @@ async function refresh() {
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
   gap: 14px;
   margin-bottom: 24px;
 }
@@ -122,6 +133,7 @@ async function refresh() {
   border: 1px solid #ebeef5;
   border-radius: 12px;
   background: #fff;
+  box-shadow: 0 6px 16px rgba(25, 36, 58, 0.05);
   text-decoration: none;
   color: inherit;
   transition: box-shadow 0.2s, border-color 0.2s;

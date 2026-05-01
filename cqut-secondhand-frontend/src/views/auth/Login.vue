@@ -307,11 +307,12 @@ async function submitForgotPassword() {
   display: flex;
   height: 100vh;
   overflow: hidden;
+  background: #f7f8fa;
 }
 
 .campus-background {
   flex: 1;
-  background: linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #7e22ce 100%);
+  background: linear-gradient(135deg, #fff4ea 0%, #ffe7d1 55%, #ffd4b0 100%);
   position: relative;
   
   .campus-overlay {
@@ -320,7 +321,7 @@ async function submitForgotPassword() {
     left: 0;
     right: 0;
     bottom: 0;
-    background: linear-gradient(135deg, rgba(102, 126, 234, 0.9) 0%, rgba(118, 75, 162, 0.9) 100%);
+    background: linear-gradient(135deg, rgba(255, 122, 24, 0.85) 0%, rgba(255, 170, 96, 0.78) 100%);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -358,12 +359,17 @@ async function submitForgotPassword() {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #fff;
+  background: #f7f8fa;
   padding: 40px;
 }
 
 .login-card {
   width: 100%;
+  background: #fff;
+  border: 1px solid #f0d8c6;
+  border-radius: 14px;
+  padding: 28px 24px;
+  box-shadow: 0 10px 30px rgba(32, 42, 61, 0.08);
   
   .login-header {
     text-align: center;
@@ -404,8 +410,10 @@ async function submitForgotPassword() {
     width: 100%;
     height: 48px;
     font-size: 16px;
-    border-radius: 8px;
+    border-radius: 999px;
     margin-top: 10px;
+    border: none;
+    background: linear-gradient(135deg, #ff7a18, #ff9647);
   }
 }
 
@@ -430,6 +438,11 @@ async function submitForgotPassword() {
   gap: 8px;
   width: 100%;
   .el-input { flex: 1; }
+}
+
+:deep(.el-dialog) {
+  border-radius: 12px;
+  border: 1px solid #f0d8c6;
 }
 
 @media (max-width: 992px) {

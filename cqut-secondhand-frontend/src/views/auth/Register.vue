@@ -335,16 +335,17 @@ const showPrivacy = () => {
   display: flex;
   justify-content: center;
   align-items: center;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, #fff5eb 0%, #ffe9d6 100%);
   padding: 20px;
 }
 
 .register-card {
   width: 800px;
   background: white;
-  border-radius: 12px;
+  border-radius: 14px;
   padding: 40px;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+  border: 1px solid #f0d8c6;
+  box-shadow: 0 12px 36px rgba(22, 32, 52, 0.08);
 }
 
 .register-header {
@@ -382,8 +383,10 @@ const showPrivacy = () => {
     width: 100%;
     height: 48px;
     font-size: 16px;
-    border-radius: 8px;
+    border-radius: 999px;
     margin-top: 10px;
+    border: none;
+    background: linear-gradient(135deg, #ff7a18, #ff9647);
   }
 }
 

@@ -1,9 +1,10 @@
 <!-- 发布或编辑帖子（路由含 edit/:id 时走更新逻辑） -->
 <template>
   <div class="publish">
+    <div class="panel">
     <h2>{{ isEditMode ? '编辑帖子' : '发帖' }}</h2>
     <p class="tip">可选择发布「出售」或「求购」帖子，填写类别与详情后发布。</p>
-    <el-form ref="formRef" :model="form" :rules="rules" label-width="100px" style="max-width: 560px">
+    <el-form ref="formRef" :model="form" :rules="rules" label-width="100px" style="max-width: 620px; margin: 0 auto;">
       <el-form-item label="帖子类型" prop="type">
         <el-radio-group v-model="form.type">
           <el-radio :value="1">出售（我要卖出二手）</el-radio>
@@ -25,6 +26,14 @@
       </el-form-item>
       <el-form-item label="详细描述" prop="description">
         <el-input v-model="form.description" type="textarea" :rows="4" placeholder="补充说明成色、规格、交易方式等（选填）" />
+      </el-form-item>
+      <el-form-item label="闲置位置" prop="itemLocation">
+        <el-input
+          v-model="form.itemLocation"
+          maxlength="120"
+          show-word-limit
+          placeholder="例如：南苑3舍楼下、图书馆北门、快递站旁"
+        />
       </el-form-item>
       <template v-if="form.type === 1">
         <el-form-item label="出售价" prop="price">
@@ -55,7 +64,6 @@
             <el-button v-else type="primary" :loading="coverUploading">选择本地图片</el-button>
           </el-upload>
           <div class="cover-side">
-            <el-input v-model="form.coverImage" placeholder="或粘贴图片 http(s) 地址（选填）" clearable />
             <el-button v-if="form.coverImage" link type="danger" size="small" @click="form.coverImage = ''">清除封面</el-button>
           </div>
         </div>
@@ -72,14 +80,7 @@
           >
             <el-icon class="gallery-plus"><Plus /></el-icon>
           </el-upload>
-          <p class="gallery-hint">最多 9 张；支持本地选择多张。下方也可手动粘贴逗号分隔的图片链接。</p>
-          <el-input
-            v-model="form.images"
-            type="textarea"
-            :rows="2"
-            placeholder="图片 URL，多张用英文逗号分隔（选填，与上图上传结果会同步到同一字段）"
-            @blur="syncGalleryListFromForm"
-          />
+          
         </div>
       </el-form-item>
       <el-form-item>
@@ -87,6 +88,7 @@
         <el-button @click="$router.push('/product/list')">取消</el-button>
       </el-form-item>
     </el-form>
+    </div>
   </div>
 </template>
 
@@ -114,6 +116,7 @@ const form = reactive({
   description: '',
   price: null,
   originalPrice: null,
+  itemLocation: '',
   coverImage: '',
   images: ''
 })
@@ -214,6 +217,7 @@ onMounted(async () => {
       form.description = product?.description ?? ''
       form.price = product?.price ?? null
       form.originalPrice = product?.originalPrice ?? null
+      form.itemLocation = product?.itemLocation ?? ''
       form.coverImage = product?.coverImage ?? ''
       form.images = product?.images ?? ''
       syncGalleryListFromForm()
@@ -250,7 +254,14 @@ async function submit() {
 </script>
 
 <style scoped lang="scss">
-.publish { padding: 0 8px; }
+.publish { padding: 0 8px 18px; }
+.panel {
+  background: #fff;
+  border: 1px solid #eceff4;
+  border-radius: 16px;
+  padding: 20px 24px;
+  box-shadow: 0 8px 26px rgba(22, 35, 59, 0.06);
+}
 .tip { color: #666; margin-bottom: 20px; font-size: 14px; }
 
 .cover-block {

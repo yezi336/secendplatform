@@ -2,68 +2,106 @@
 <template>
   <div class="main-layout">
     <header class="header">
-      <router-link to="/" class="logo">重庆理工大学二手交易平台</router-link>
-      <nav class="nav">
-        <router-link to="/">首页</router-link>
-        <router-link to="/product/list">帖子列表</router-link>
-        <router-link to="/product/publish">发帖</router-link>
-        <router-link to="/user/messages" class="nav-with-badge">
-          留言消息
-          <span v-if="productMessageUnread > 0" class="dot" aria-label="有未读留言" />
+      <div class="header-inner">
+        <router-link to="/" class="logo">
+          <span class="logo-icon">闲</span>
+          <div class="logo-text">
+            <strong>重理工闲置</strong>
+            <small>校园二手好物</small>
+          </div>
         </router-link>
-        <router-link to="/user/chat" class="nav-with-badge">
-          私信
-          <span v-if="privateUnread > 0" class="dot" aria-label="有未读私信" />
-        </router-link>
-      </nav>
-      <div class="user-info" v-if="userStore.isLogin">
-        <el-dropdown trigger="click" @command="handleCommand">
-          <span class="avatar-trigger">
-            <el-badge :is-dot="totalUnread > 0" :hidden="totalUnread === 0" class="avatar-badge">
-              <el-avatar class="avatar-btn" :size="36" :src="avatarSrcResolved">
-                {{ avatarText }}
-              </el-avatar>
-            </el-badge>
-          </span>
-          <template #dropdown>
-            <el-dropdown-menu class="user-dd-menu">
-              <el-dropdown-item disabled class="dd-profile-item">
-                <div class="mini-profile">
-                  <el-avatar :size="48" :src="avatarSrcResolved">{{ avatarText }}</el-avatar>
-                  <div class="mini-text">
-                    <div class="name">{{ displayName }}</div>
-                    <div class="sub">{{ displaySub }}</div>
+
+        <div class="search-wrap">
+          <el-input
+            v-model="searchKeyword"
+            placeholder="搜索你想要的闲置好物，如：考研书、耳机、单车"
+            size="large"
+            class="search-input"
+            clearable
+            @keyup.enter="goSearch"
+          >
+            <template #append>
+              <el-button class="search-btn" @click="goSearch">搜索</el-button>
+            </template>
+          </el-input>
+        </div>
+
+        <nav class="quick-nav">
+          <router-link to="/">首页</router-link>
+          <router-link to="/product/list">分类</router-link>
+          <router-link to="/product/publish">发闲置</router-link>
+          <el-badge :value="productMessageUnread > 99 ? '99+' : productMessageUnread" :hidden="productMessageUnread === 0">
+            <router-link to="/user/messages" class="nav-with-badge">留言</router-link>
+          </el-badge>
+          <el-badge :value="privateUnread > 99 ? '99+' : privateUnread" :hidden="privateUnread === 0">
+            <router-link to="/user/chat" class="nav-with-badge">私信</router-link>
+          </el-badge>
+        </nav>
+
+        <div class="user-info" v-if="userStore.isLogin">
+          <el-dropdown trigger="click" @command="handleCommand">
+            <span class="avatar-trigger">
+              <el-badge :is-dot="totalUnread > 0" :hidden="totalUnread === 0" class="avatar-badge">
+                <el-avatar class="avatar-btn" :size="36" :src="avatarSrcResolved">
+                  {{ avatarText }}
+                </el-avatar>
+              </el-badge>
+            </span>
+            <template #dropdown>
+              <el-dropdown-menu class="user-dd-menu">
+                <el-dropdown-item disabled class="dd-profile-item">
+                  <div class="mini-profile">
+                    <el-avatar :size="48" :src="avatarSrcResolved">{{ avatarText }}</el-avatar>
+                    <div class="mini-text">
+                      <div class="name">{{ displayName }}</div>
+                      <div class="sub">{{ displaySub }}</div>
+                    </div>
                   </div>
-                </div>
-              </el-dropdown-item>
-              <el-dropdown-item command="/user/posts">我的发布</el-dropdown-item>
-              <el-dropdown-item command="/user/collection">我的收藏</el-dropdown-item>
-              <el-dropdown-item command="/user/orders">我的订单</el-dropdown-item>
-              <el-dropdown-item v-if="Number(userStore.userInfo?.userType) === 9" command="/admin/dashboard">管理员后台</el-dropdown-item>
-              <el-dropdown-item command="/user/profile" divided>编辑资料与头像</el-dropdown-item>
-              <el-dropdown-item command="logout">退出登录</el-dropdown-item>
-            </el-dropdown-menu>
-          </template>
-        </el-dropdown>
+                </el-dropdown-item>
+                <el-dropdown-item command="/user/posts">我的发布</el-dropdown-item>
+                <el-dropdown-item command="/user/collection">我的收藏</el-dropdown-item>
+                <el-dropdown-item command="/user/orders">我的订单</el-dropdown-item>
+                <el-dropdown-item v-if="Number(userStore.userInfo?.userType) === 9" command="/admin/dashboard">管理员后台</el-dropdown-item>
+                <el-dropdown-item command="/user/profile" divided>编辑资料与头像</el-dropdown-item>
+                <el-dropdown-item command="logout">退出登录</el-dropdown-item>
+              </el-dropdown-menu>
+            </template>
+          </el-dropdown>
+        </div>
       </div>
     </header>
 
     <main class="main">
       <router-view />
     </main>
+
+    <aside class="floating-tools" v-if="userStore.isLogin">
+      <router-link to="/product/publish" class="tool-item tool-primary">发闲置</router-link>
+      <el-badge
+        :value="privateUnread > 99 ? '99+' : privateUnread"
+        :hidden="privateUnread === 0"
+        class="floating-badge"
+      >
+        <router-link to="/user/chat" class="tool-item">消息</router-link>
+      </el-badge>
+      <button class="tool-item" @click="openFeedback">反馈</button>
+    </aside>
   </div>
 </template>
 
 <script setup>
-import { computed, onMounted, onUnmounted, watch } from 'vue'
+import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import { useUserStore } from '@/stores/user'
-import { useRouter } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 import { resolveMediaUrl } from '@/utils/media'
 import { useInboxBadge } from '@/composables/useInboxBadge'
+import { ElMessageBox } from 'element-plus'
 
 const userStore = useUserStore()
 const router = useRouter()
+const route = useRoute()
 const { privateUnread, productMessageUnread, refresh } = useInboxBadge()
+const searchKeyword = ref('')
 
 const totalUnread = computed(() => privateUnread.value + productMessageUnread.value)
 
@@ -100,6 +138,14 @@ watch(
   () => refresh()
 )
 
+watch(
+  () => route.query.keyword,
+  v => {
+    searchKeyword.value = typeof v === 'string' ? v : ''
+  },
+  { immediate: true }
+)
+
 const logout = async () => {
   await userStore.logout()
   await refresh()
@@ -113,90 +159,170 @@ const handleCommand = async command => {
   }
   router.push(command)
 }
+
+function goSearch() {
+  const kw = searchKeyword.value.trim()
+  router.push({ path: '/product/list', query: { keyword: kw || undefined } })
+}
+
+async function openFeedback() {
+  await ElMessageBox.alert('如需反馈问题，请在私信中联系管理员账号，或在管理员后台登记问题。', '功能反馈', {
+    confirmButtonText: '知道了'
+  })
+}
 </script>
 
 <style scoped>
 .main-layout {
-  height: 100vh;
+  min-height: 100vh;
   display: flex;
   flex-direction: column;
+  background: #f7f8fa;
 }
 
 .header {
-  background: #1e3c72;
-  color: white;
-  padding: 0 24px;
-  height: 56px;
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: #fff;
+  border-bottom: 1px solid #ebeef5;
+  box-shadow: 0 6px 20px rgba(26, 39, 68, 0.06);
+}
+.header-inner {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 18px;
+  height: 72px;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-
-  .logo {
-    font-size: 18px;
-    font-weight: bold;
-    color: #fff;
-    text-decoration: none;
-  }
-
-  .nav {
-    display: flex;
-    gap: 20px;
-    flex-wrap: wrap;
-    align-items: center;
-    a {
-      color: rgba(255, 255, 255, 0.9);
-      text-decoration: none;
-      font-size: 14px;
-    }
-    a:hover,
-    a.router-link-active {
-      color: #fff;
-    }
-  }
-
-  .nav-with-badge {
-    position: relative;
-    padding-right: 10px;
-  }
-  .nav-with-badge .dot {
-    position: absolute;
-    top: -2px;
-    right: 0;
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: #f56c6c;
-    border: 1px solid #1e3c72;
-  }
-
-  .user-info {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-
-  .avatar-trigger {
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-  }
-
-  .avatar-badge :deep(.el-badge__content.is-dot) {
-    border: 2px solid #1e3c72;
-  }
-
-  .avatar-btn {
-    border: 2px solid rgba(255, 255, 255, 0.85);
-    background: #fff;
-    color: #1e3c72;
-    font-weight: 600;
-  }
+  gap: 16px;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+.logo-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: linear-gradient(135deg, #ff7a18, #ffb347);
+  color: #fff;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.logo-text strong {
+  display: block;
+  color: #222;
+  font-size: 15px;
+  line-height: 1.2;
+}
+.logo-text small {
+  color: #909399;
+  font-size: 12px;
+}
+.search-wrap {
+  flex: 1;
+  min-width: 280px;
+}
+.search-input :deep(.el-input__wrapper) {
+  border-radius: 999px 0 0 999px;
+  box-shadow: 0 0 0 1px #ffd3ba inset;
+}
+.search-btn {
+  border-radius: 0 999px 999px 0;
+  color: #fff;
+  background: linear-gradient(135deg, #ff7a18, #ff8f3f);
+  border: none;
+}
+.quick-nav {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.quick-nav a {
+  color: #515a6e;
+  text-decoration: none;
+  font-size: 14px;
+}
+.quick-nav a.router-link-active,
+.quick-nav a:hover {
+  color: #ff7a18;
+}
+.nav-with-badge { padding: 0 2px; }
+.user-info {
+  display: flex;
+  align-items: center;
+}
+.avatar-trigger {
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+}
+.avatar-badge :deep(.el-badge__content.is-dot) {
+  border: 2px solid #fff;
+}
+.avatar-btn {
+  border: 2px solid #ffe2cf;
+  background: #fff;
+  color: #ff7a18;
+  font-weight: 600;
 }
 
 .main {
   flex: 1;
-  padding: 20px;
+  padding: 18px;
   overflow: auto;
+}
+.main :deep(> *) {
+  max-width: 1320px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.floating-tools {
+  position: fixed;
+  right: 22px;
+  top: 45%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 35;
+}
+.tool-item {
+  width: 72px;
+  height: 72px;
+  border-radius: 16px;
+  border: 1px solid #f1d8c8;
+  background: #fff;
+  color: #666;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 18px rgba(17, 26, 44, 0.08);
+  cursor: pointer;
+}
+.floating-badge :deep(.el-badge__content) {
+  top: 8px;
+  right: 10px;
+}
+.tool-primary {
+  color: #fff;
+  border-color: transparent;
+  background: linear-gradient(135deg, #ff7a18, #ff9b55);
+}
+
+@media (max-width: 1150px) {
+  .quick-nav { display: none; }
+}
+@media (max-width: 860px) {
+  .floating-tools { display: none; }
+  .header-inner { height: auto; padding: 10px 12px; flex-wrap: wrap; }
 }
 </style>
 

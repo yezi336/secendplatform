@@ -9,9 +9,6 @@
         <div class="name">{{ partner.username || `用户#${partnerId}` }}</div>
         <div class="sub">在线私信 · 消息仅双方可见</div>
       </div>
-      <div class="head-actions">
-        <el-button size="small" @click="openPayLinkDialog">发送购买链接</el-button>
-      </div>
     </header>
 
     <div class="chat-area" ref="chatAreaRef">
@@ -41,6 +38,12 @@
                   </router-link>
                 </div>
               </template>
+              <template v-else-if="mediaInfo(m.content)?.type === 'image'">
+                <el-image :src="mediaInfo(m.content).url" fit="cover" class="msg-image" :preview-src-list="[mediaInfo(m.content).url]" />
+              </template>
+              <template v-else-if="mediaInfo(m.content)?.type === 'video'">
+                <video class="msg-video" controls :src="mediaInfo(m.content).url"></video>
+              </template>
               <template v-else>
                 {{ m.content }}
               </template>
@@ -69,7 +72,19 @@
         placeholder="输入消息，Enter 发送（Shift+Enter 换行）"
         @keydown.enter.exact.prevent="send"
       />
+      <el-dropdown trigger="click" @command="handlePlusCommand">
+        <el-button>+</el-button>
+        <template #dropdown>
+          <el-dropdown-menu>
+            <el-dropdown-item command="image">发送图片</el-dropdown-item>
+            <el-dropdown-item command="video">发送视频</el-dropdown-item>
+            <el-dropdown-item command="payLink">发送购买链接</el-dropdown-item>
+          </el-dropdown-menu>
+        </template>
+      </el-dropdown>
       <el-button type="primary" :loading="sending" :disabled="!draft.trim()" @click="send">发送</el-button>
+      <input ref="imageInputRef" type="file" accept="image/*" class="hidden-input" @change="onImagePicked" />
+      <input ref="videoInputRef" type="file" accept="video/mp4,video/webm,video/quicktime" class="hidden-input" @change="onVideoPicked" />
     </footer>
 
     <el-dialog v-model="payLinkDialogVisible" title="发送购买链接" width="520px" destroy-on-close>
@@ -99,19 +114,24 @@ import { useUserStore } from '@/stores/user'
 import chatApi from '@/api/chat'
 import userApi from '@/api/user'
 import productApi from '@/api/product'
+import { uploadMedia } from '@/api/upload'
 import { resolveMediaUrl } from '@/utils/media'
 import { useInboxBadge } from '@/composables/useInboxBadge'
+import { ElMessage } from 'element-plus'
 
 const route = useRoute()
 const { refresh: refreshInboxBadge } = useInboxBadge()
 const userStore = useUserStore()
 const reloadChatThreads = inject('reloadChatThreads', () => {})
+const markThreadRead = inject('markThreadRead', () => {})
 
 const loading = ref(false)
 const sending = ref(false)
 const messages = ref([])
 const draft = ref('')
 const chatAreaRef = ref(null)
+const imageInputRef = ref(null)
+const videoInputRef = ref(null)
 
 const partnerId = computed(() => Number(route.params.userId))
 const myId = computed(() => userStore.userInfo?.id)
@@ -155,6 +175,18 @@ function payLinkInfo(content = '') {
   return { orderId, title, path: `/order/pay/${orderId}` }
 }
 
+function mediaInfo(content = '') {
+  // 格式：MEDIA|image|url|filename  或 MEDIA|video|url|filename
+  if (!content || typeof content !== 'string') return null
+  if (!content.startsWith('MEDIA|')) return null
+  const parts = content.split('|')
+  if (parts.length < 4) return null
+  const type = parts[1]
+  const url = parts[2]
+  if (!['image', 'video'].includes(type) || !url) return null
+  return { type, url: resolveMediaUrl(url), name: parts.slice(3).join('|') }
+}
+
 async function ensurePartner() {
   if (!partnerId.value) return
   try {
@@ -172,6 +204,7 @@ async function load() {
     messages.value = (await chatApi.getMessages(partnerId.value)) || []
     try {
       await chatApi.markConversationRead(partnerId.value)
+      markThreadRead(partnerId.value)
       await refreshInboxBadge()
     } catch (_) {}
     await nextTick()
@@ -193,6 +226,39 @@ async function send() {
   } finally {
     sending.value = false
   }
+}
+
+function handlePlusCommand(command) {
+  if (command === 'image') imageInputRef.value?.click()
+  if (command === 'video') videoInputRef.value?.click()
+  if (command === 'payLink') openPayLinkDialog()
+}
+
+async function sendMediaByFile(file, type) {
+  if (!file) return
+  try {
+    const data = await uploadMedia(file)
+    const url = data?.url
+    if (!url) throw new Error('上传失败')
+    await chatApi.sendMessage(partnerId.value, `MEDIA|${type}|${url}|${file.name || type}`)
+    await load()
+    reloadChatThreads()
+    ElMessage.success(type === 'image' ? '图片发送成功' : '视频发送成功')
+  } catch (e) {
+    console.error(e)
+  }
+}
+
+async function onImagePicked(e) {
+  const file = e.target?.files?.[0]
+  e.target.value = ''
+  await sendMediaByFile(file, 'image')
+}
+
+async function onVideoPicked(e) {
+  const file = e.target?.files?.[0]
+  e.target.value = ''
+  await sendMediaByFile(file, 'video')
 }
 
 async function openPayLinkDialog() {
@@ -266,7 +332,6 @@ watch(() => route.params.userId, async () => {
   font-size: 12px;
   color: #909399;
 }
-.head-actions { flex-shrink: 0; }
 
 .chat-area {
   flex: 1;
@@ -333,6 +398,18 @@ watch(() => route.params.userId, async () => {
 }
 .pay-msg { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .pay-msg .txt { font-size: 14px; }
+.msg-image {
+  width: 220px;
+  max-width: 100%;
+  border-radius: 10px;
+  display: block;
+}
+.msg-video {
+  width: 260px;
+  max-width: 100%;
+  border-radius: 10px;
+  display: block;
+}
 
 .content {
   white-space: pre-wrap;
@@ -353,4 +430,5 @@ watch(() => route.params.userId, async () => {
   border-top: 1px solid #ebeef5;
   background: #fff;
 }
+.hidden-input { display: none; }
 </style>

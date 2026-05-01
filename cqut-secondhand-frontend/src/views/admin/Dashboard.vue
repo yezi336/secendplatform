@@ -61,7 +61,8 @@ function goProducts() {
 .v { font-size: 24px; font-weight: 700; margin-top: 4px; }
 .hint { margin-top: 8px; color: #909399; font-size: 12px; }
 .clickable { cursor: pointer; }
-.clickable:hover { border-color: #409eff; box-shadow: 0 6px 14px rgba(64, 158, 255, 0.12); }
+.clickable { border: 1px solid #f0e5db; border-radius: 12px; }
+.clickable:hover { border-color: #ffb683; box-shadow: 0 8px 20px rgba(255, 122, 24, 0.14); }
 .quick { display: flex; gap: 12px; }
 .q { text-decoration: none; border: 1px solid #d9e0ea; border-radius: 8px; padding: 10px 14px; color: #1f2d3d; }
 .q:hover { border-color: #409eff; color: #409eff; }

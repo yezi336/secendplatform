@@ -4,6 +4,7 @@
     <aside class="aside">
       <div class="aside-header">
         <span class="title">私信</span>
+        <el-tag v-if="privateUnread > 0" type="danger" effect="light">{{ privateUnread > 99 ? '99+' : privateUnread }}</el-tag>
       </div>
       <div v-loading="loading" class="thread-scroll">
         <el-empty v-if="!loading && threads.length === 0" description="暂无私信记录" :image-size="80" />
@@ -20,7 +21,14 @@
           <div class="info">
             <div class="top">
               <span class="username">{{ t.username || `用户#${t.partnerId}` }}</span>
-              <span class="time">{{ formatChatTime(t.lastTime) }}</span>
+              <div class="right">
+                <span class="time">{{ formatChatTime(t.lastTime) }}</span>
+                <el-badge
+                  v-if="Number(t.unreadCount || 0) > 0"
+                  :value="Number(t.unreadCount) > 99 ? '99+' : Number(t.unreadCount)"
+                  class="thread-badge"
+                />
+              </div>
             </div>
             <div class="preview">{{ lastPreview(t) }}</div>
           </div>
@@ -42,7 +50,7 @@ import { useInboxBadge } from '@/composables/useInboxBadge'
 
 const route = useRoute()
 const router = useRouter()
-const { refresh: refreshInboxBadge } = useInboxBadge()
+const { privateUnread, refresh: refreshInboxBadge } = useInboxBadge()
 const loading = ref(false)
 const threads = ref([])
 
@@ -86,12 +94,25 @@ async function load() {
 }
 
 function openRoom(partnerId) {
+  markThreadRead(partnerId)
   router.push(`/user/chat/${partnerId}`)
+}
+
+function markThreadRead(partnerId) {
+  const pid = Number(partnerId)
+  if (!pid) return
+  const target = (threads.value || []).find(t => Number(t.partnerId) === pid)
+  if (!target) return
+  const current = Number(target.unreadCount || 0)
+  if (current <= 0) return
+  target.unreadCount = 0
+  privateUnread.value = Math.max(0, Number(privateUnread.value || 0) - current)
 }
 
 onMounted(() => load())
 
 provide('reloadChatThreads', load)
+provide('markThreadRead', markThreadRead)
 </script>
 
 <style scoped lang="scss">
@@ -119,6 +140,9 @@ provide('reloadChatThreads', load)
   padding: 16px 18px;
   border-bottom: 1px solid #ebeef5;
   background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   .title {
     font-size: 18px;
     font-weight: 700;
@@ -158,6 +182,16 @@ provide('reloadChatThreads', load)
   align-items: baseline;
   gap: 8px;
   margin-bottom: 4px;
+}
+.right {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.thread-badge :deep(.el-badge__content) {
+  right: auto;
+  top: auto;
+  transform: none;
 }
 .username {
   font-weight: 600;

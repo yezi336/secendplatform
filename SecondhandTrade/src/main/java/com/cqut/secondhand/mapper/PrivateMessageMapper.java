@@ -18,7 +18,8 @@ public interface PrivateMessageMapper extends BaseMapper<PrivateMessage> {
      * 我的私信线程列表（最后一条消息内容 + 时间，按最后活跃倒序）
      */
     @Select("SELECT u.id AS partnerId, u.username AS username, u.phone AS phone, u.avatar_url AS avatarUrl, " +
-            "pm.content AS lastMessage, pm.create_time AS lastTime " +
+            "pm.content AS lastMessage, pm.create_time AS lastTime, " +
+            "SUM(CASE WHEN m.receiver_id = #{userId} AND IFNULL(m.receiver_read, 0) = 0 THEN 1 ELSE 0 END) AS unreadCount " +
             "FROM ( " +
             "  SELECT CASE WHEN sender_id = #{userId} THEN receiver_id ELSE sender_id END AS pid, MAX(id) AS mid " +
             "  FROM private_message WHERE sender_id = #{userId} OR receiver_id = #{userId} " +
@@ -26,6 +27,8 @@ public interface PrivateMessageMapper extends BaseMapper<PrivateMessage> {
             ") t " +
             "JOIN user u ON u.id = t.pid " +
             "JOIN private_message pm ON pm.id = t.mid " +
+            "JOIN private_message m ON ((m.sender_id = #{userId} AND m.receiver_id = t.pid) OR (m.sender_id = t.pid AND m.receiver_id = #{userId})) " +
+            "GROUP BY u.id, u.username, u.phone, u.avatar_url, pm.content, pm.create_time " +
             "ORDER BY pm.create_time DESC")
     List<Map<String, Object>> listThreads(@Param("userId") Long userId);
 

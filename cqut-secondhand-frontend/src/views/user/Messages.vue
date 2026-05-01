@@ -1,17 +1,23 @@
 <!-- 帖主收到的商品留言收件箱（与详情页留言联动） -->
 <template>
   <div class="messages-page">
-    <h2>留言消息</h2>
+    <div class="page-head">
+      <h2>留言消息</h2>
+      <p>以卡片会话形式查看买家咨询，并可直接回复跳转到帖子。</p>
+    </div>
     <el-empty v-if="!loading && list.length === 0" description="暂无留言消息" />
     <div v-else class="list">
       <div v-for="item in list" :key="item.id" class="item">
         <div class="head">
-          <div class="title" @click="$router.push(`/product/detail/${item.productId}`)">
-            {{ item.productTitle || `帖子#${item.productId}` }}
+          <div>
+            <div class="title" @click="$router.push(`/product/detail/${item.productId}`)">
+              {{ item.productTitle || `帖子#${item.productId}` }}
+            </div>
+            <span class="time">{{ formatTime(item.createTime) }}</span>
           </div>
-          <span class="time">{{ formatTime(item.createTime) }}</span>
+          <el-button size="small" @click="$router.push(`/product/detail/${item.productId}`)">查看帖子</el-button>
         </div>
-        <div class="content">{{ item.content }}</div>
+        <div class="content">“{{ item.content }}”</div>
         <div class="reply">
           <el-input v-model="replyMap[item.id]" placeholder="输入回复内容" maxlength="500" />
           <el-button type="primary" @click="submitReply(item)">回复</el-button>
@@ -84,12 +90,19 @@ async function submitReply(item) {
 </script>
 
 <style scoped lang="scss">
-.messages-page { padding: 0 8px; }
+.messages-page { padding: 0 8px; max-width: 1000px; margin: 0 auto; }
+.page-head p { color: #909399; margin: 6px 0 0; font-size: 13px; }
 .list { display: grid; gap: 12px; margin-top: 12px; }
-.item { border: 1px solid #eee; border-radius: 8px; padding: 12px; }
+.item {
+  border: 1px solid #edf0f4;
+  border-radius: 12px;
+  padding: 14px;
+  background: #fff;
+  box-shadow: 0 6px 20px rgba(26, 40, 66, 0.05);
+}
 .head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .title { font-weight: 600; cursor: pointer; }
 .time { color: #999; font-size: 12px; }
-.content { margin: 8px 0 10px; color: #333; }
+.content { margin: 10px 0 12px; color: #333; background: #f8fafc; border-radius: 8px; padding: 10px 12px; }
 .reply { display: flex; gap: 8px; }
 </style>

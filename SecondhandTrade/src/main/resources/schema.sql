@@ -52,6 +52,7 @@ CREATE TABLE IF NOT EXISTS `product` (
   `description` text COMMENT '描述',
   `price` decimal(10,2) DEFAULT NULL COMMENT '出售价/期望价(求购可空)',
   `original_price` decimal(10,2) DEFAULT NULL COMMENT '原价(出售用)',
+  `item_location` varchar(120) DEFAULT NULL COMMENT '闲置物品位置/交易地点',
   `cover_image` varchar(255) DEFAULT NULL COMMENT '封面图',
   `images` varchar(1000) DEFAULT NULL COMMENT '多图，逗号分隔',
   `status` int DEFAULT '1' COMMENT '0下架/关闭 1在售/有效 2已售/已解决',

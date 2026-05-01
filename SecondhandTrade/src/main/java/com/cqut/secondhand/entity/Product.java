@@ -27,6 +27,9 @@ public class Product {
     /** 出售价 或 求购期望价（求购可为空表示面议） */
     private BigDecimal price;
     private BigDecimal originalPrice;
+    /** 闲置物品位置（交易地点）。数据库未迁移时忽略该字段，避免首页查询报错。 */
+    @TableField(exist = false)
+    private String itemLocation;
     private String coverImage;
     private String images;
     private Integer status;  // 0下架/关闭 1在售/有效 2已售/已解决

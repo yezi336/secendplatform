@@ -13,3 +13,14 @@ export function uploadImage(file) {
     data: formData
   })
 }
+
+/** @param {File|Blob} file 图片或视频 */
+export function uploadMedia(file) {
+  const formData = new FormData()
+  formData.append('file', file)
+  return request({
+    url: '/upload/media',
+    method: 'post',
+    data: formData
+  })
+}

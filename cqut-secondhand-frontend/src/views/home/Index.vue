@@ -1,40 +1,79 @@
 <!-- 首页：推荐/最新帖子流 -->
 <template>
   <div class="feed-page">
-    <div class="banner">
-      <h1>重庆理工大学二手交易平台</h1>
-      <p>发帖出售闲置、发帖求购心仪好物</p>
-    </div>
-
-    
-    <!-- 弱化筛选：一行轻量标签 -->
-    <div class="filter-bar">
-      <div class="filter-tabs">
-        <button
-          v-for="opt in typeOptions"
-          :key="opt.value === null ? 'all' : opt.value"
-          class="tab"
-          :class="{ active: postType === opt.value }"
-          @click="switchType(opt.value)"
-        >
-          {{ opt.label }}
-        </button>
+    <section class="hero">
+      <div class="left-panel">
+        <h1>校园闲置，轻松淘到好物</h1>
+        <p>图书数码、代步工具、宿舍家电，一站式浏览与沟通交易。</p>
+        <div class="hero-actions">
+          <router-link to="/product/list">
+            <el-button type="primary" round>立即逛逛</el-button>
+          </router-link>
+          <router-link to="/product/publish">
+            <el-button round>发布闲置</el-button>
+          </router-link>
+        </div>
       </div>
-      <el-select
-        v-model="categoryId"
-        placeholder="分类"
-        clearable
-        class="category-select"
-        @change="resetAndLoad"
-      >
-        <el-option label="全部分类" :value="null" />
-        <el-option v-for="c in categories" :key="c.id" :label="c.name" :value="c.id" />
-      </el-select>
-    </div>
+      <div class="hero-carousel">
+        <el-carousel height="220px" indicator-position="outside">
+          <el-carousel-item v-for="item in bannerItems" :key="item.title">
+            <div class="banner-card" :style="{ background: item.bg }">
+              <h3>{{ item.title }}</h3>
+              <p>{{ item.desc }}</p>
+            </div>
+          </el-carousel-item>
+        </el-carousel>
+      </div>
+    </section>
 
-    <!-- 瀑布流信息流 -->
-    <div class="feed-wrap">
-      <div v-loading="loading && posts.length === 0" class="waterfall">
+    <section class="categories">
+      <div class="sec-head">
+        <h2>热门分类</h2>
+        <router-link to="/product/list" class="more-link">查看全部分类</router-link>
+      </div>
+      <div class="category-grid">
+        <router-link
+          v-for="c in categories.slice(0, 10)"
+          :key="c.id"
+          :to="{ path: '/product/list', query: { categoryId: c.id } }"
+          class="cate-item"
+        >
+          <span class="emoji">{{ categoryEmoji(c.name) }}</span>
+          <span>{{ c.name }}</span>
+        </router-link>
+      </div>
+    </section>
+
+    <section class="recommend">
+      <div class="sec-head">
+        <h2>精选推荐</h2>
+        <div class="filter-tabs">
+          <button
+            v-for="opt in typeOptions"
+            :key="opt.value === null ? 'all' : opt.value"
+            class="tab"
+            :class="{ active: postType === opt.value }"
+            @click="switchType(opt.value)"
+          >
+            {{ opt.label }}
+          </button>
+        </div>
+      </div>
+      <div class="quick-cards">
+        <router-link
+          v-for="entry in quickEntries"
+          :key="entry.title"
+          :to="entry.to"
+          class="quick-card"
+        >
+          <h3>{{ entry.title }}</h3>
+          <p>{{ entry.desc }}</p>
+        </router-link>
+      </div>
+    </section>
+
+    <section class="feed-wrap">
+      <div class="waterfall" v-loading="loading && posts.length === 0">
         <PostCard
           v-for="p in posts"
           :key="p.id"
@@ -47,7 +86,7 @@
       <div ref="sentinelRef" class="sentinel" />
       <div v-if="loading && posts.length > 0" class="load-more-tip">加载中...</div>
       <div v-else-if="!hasMore && posts.length > 0" class="load-more-tip">没有更多了</div>
-    </div>
+    </section>
   </div>
 </template>
 
@@ -78,6 +117,19 @@ const typeOptions = [
   { label: '求购', value: 2 }
 ]
 
+const bannerItems = [
+  { title: '开学季好物专场', desc: '教材、学习工具、宿舍用品快速交易', bg: 'linear-gradient(135deg,#ff8a65,#ffb74d)' },
+  { title: '数码优选', desc: '耳机、键盘、平板等热门数码好价转让', bg: 'linear-gradient(135deg,#36cfc9,#40a9ff)' },
+  { title: '骑行代步专区', desc: '自行车、电动车相关装备一键直达', bg: 'linear-gradient(135deg,#73d13d,#95de64)' }
+]
+
+const quickEntries = [
+  { title: '学生教材', desc: '考研/专业课教材专区', to: { path: '/product/list', query: { keyword: '教材' } } },
+  { title: '宿舍家电', desc: '小风扇、台灯、电煮锅', to: { path: '/product/list', query: { keyword: '家电' } } },
+  { title: '电脑数码', desc: '键鼠、显示器、耳机', to: { path: '/product/list', query: { keyword: '数码' } } },
+  { title: '运动户外', desc: '球拍、跑鞋、骑行装备', to: { path: '/product/list', query: { keyword: '运动' } } }
+]
+
 onMounted(async () => {
   try {
     categories.value = await productApi.getCategories() || []
@@ -101,6 +153,16 @@ async function fetchCollectedIds() {
 function switchType(v) {
   postType.value = v
   resetAndLoad()
+}
+
+function categoryEmoji(name = '') {
+  if (name.includes('数码') || name.includes('电脑')) return '💻'
+  if (name.includes('书') || name.includes('教材')) return '📚'
+  if (name.includes('电器') || name.includes('家电')) return '🔌'
+  if (name.includes('运动')) return '🏀'
+  if (name.includes('服饰')) return '👕'
+  if (name.includes('出行') || name.includes('单车')) return '🚲'
+  return '🛍️'
 }
 
 function resetAndLoad() {
@@ -165,89 +227,106 @@ useInfiniteScroll(sentinelRef, () => loadMore(), loading, hasMore)
 </script>
 
 <style scoped lang="scss">
-.feed-page { max-width: 1200px; margin: 0 auto; padding-bottom: 40px; }
-
-.banner {
-  text-align: center;
-  padding: 32px 24px 24px;
-  h1 { font-size: 24px; color: #1a1a1a; margin-bottom: 6px; font-weight: 700; }
-  p { color: #666; font-size: 14px; margin-bottom: 20px; }
-  .banner-actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+.feed-page { max-width: 1320px; margin: 0 auto; padding-bottom: 36px; }
+.hero {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 14px;
+  margin-bottom: 18px;
 }
-
-.filter-bar {
+.left-panel {
+  border-radius: 16px;
+  padding: 28px;
+  background: linear-gradient(135deg, #fff4ea, #ffe7d1);
+  border: 1px solid #ffe0c8;
+  h1 { margin: 0; font-size: 30px; color: #2c2f36; }
+  p { margin: 10px 0 18px; color: #6b7280; }
+}
+.hero-actions { display: flex; gap: 10px; }
+.hero-carousel { border-radius: 16px; overflow: hidden; }
+.banner-card {
+  height: 220px;
+  color: #fff;
+  padding: 28px;
+  h3 { font-size: 26px; margin: 0 0 10px; }
+  p { margin: 0; opacity: 0.92; }
+}
+.categories, .recommend {
+  border-radius: 16px;
+  background: #fff;
+  border: 1px solid #eef1f5;
+  padding: 18px;
+  margin-bottom: 14px;
+}
+.sec-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  padding: 12px 0 20px;
-  flex-wrap: wrap;
+  margin-bottom: 12px;
+  h2 { margin: 0; font-size: 20px; color: #2c2f36; }
 }
-
-.quick-entry {
+.more-link { color: #ff7a18; text-decoration: none; font-size: 13px; }
+.category-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
-  margin: 4px 0 22px;
-  @media (max-width: 900px) {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  @media (max-width: 520px) {
-    grid-template-columns: 1fr;
-  }
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
 }
-
-.entry-card {
-  border: 1px solid #e8ecf3;
-  background: #fff;
-  border-radius: 10px;
-  padding: 14px 16px;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  h3 { margin: 0 0 6px; font-size: 16px; color: #1e3c72; }
-  p { margin: 0; font-size: 13px; color: #666; }
+.cate-item {
+  border-radius: 12px;
+  border: 1px solid #f0f2f6;
+  background: #fafbfc;
+  color: #4a5568;
+  text-decoration: none;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
 }
-
-.entry-card:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 6px 16px rgba(30, 60, 114, 0.1);
-  border-color: #cfd8e8;
+.cate-item:hover { border-color: #ffd5b8; background: #fff8f2; color: #ff7a18; }
+.emoji { font-size: 18px; }
+.quick-cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 8px;
 }
-
+.quick-card {
+  border: 1px solid #f0f2f6;
+  border-radius: 12px;
+  padding: 14px;
+  text-decoration: none;
+  background: #fafbfc;
+  h3 { margin: 0 0 6px; color: #2f3542; font-size: 15px; }
+  p { margin: 0; color: #8a8f99; font-size: 13px; }
+}
+.quick-card:hover { border-color: #ffd9c2; background: #fff7f1; }
 .filter-tabs {
   display: flex;
   gap: 8px;
   .tab {
-    padding: 8px 16px;
+    padding: 7px 14px;
     border: none;
-    border-radius: 20px;
-    background: #f5f5f5;
+    border-radius: 18px;
+    background: #f6f7fb;
     color: #666;
-    font-size: 14px;
     cursor: pointer;
-    transition: all 0.2s;
   }
-  .tab:hover { background: #eee; color: #333; }
-  .tab.active { background: #1e3c72; color: #fff; }
+  .tab.active { background: #ff7a18; color: #fff; }
 }
-
-.category-select { width: 140px; }
-
 .feed-wrap { min-height: 300px; }
-
 .waterfall {
-  column-count: 3;
-  column-gap: 16px;
+  column-count: 4;
+  column-gap: 14px;
+  @media (max-width: 1200px) { column-count: 3; }
   @media (max-width: 900px) { column-count: 2; }
-  @media (max-width: 520px) { column-count: 1; }
+  @media (max-width: 600px) { column-count: 1; }
 }
-
 .sentinel { height: 1px; margin-top: 20px; pointer-events: none; }
-
-.load-more-tip {
-  text-align: center;
-  padding: 24px;
-  color: #999;
-  font-size: 14px;
+.load-more-tip { text-align: center; padding: 24px; color: #999; font-size: 14px; }
+@media (max-width: 980px) {
+  .hero { grid-template-columns: 1fr; }
+  .category-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .quick-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 </style>

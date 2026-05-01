@@ -26,6 +26,8 @@ public class ProductPublishDTO {
     private BigDecimal price;
 
     private BigDecimal originalPrice;
+    /** 闲置物品交易位置，如“南苑3舍楼下” */
+    private String itemLocation;
     private String coverImage;
     private String images;  // 多图逗号分隔
 }
